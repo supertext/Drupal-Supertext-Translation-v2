@@ -129,16 +129,15 @@ final class WebhookManager {
     if ($secrets === []) {
       throw new \RuntimeException('not_registered');
     }
-    $error = NULL;
     foreach ($secrets as $secret) {
       try {
         return Webhooks::verify($secret, $headers, $rawBody);
       }
-      catch (SupertextException $e) {
-        $error = $e;
+      catch (SupertextException) {
+        // Signed with another registration's secret, or not at all: try the next one.
       }
     }
-    throw $error ?? new SupertextException(SupertextException::INVALID_WEBHOOK);
+    throw new SupertextException(SupertextException::INVALID_WEBHOOK);
   }
 
   /** @return array<string, array<string, mixed>> */

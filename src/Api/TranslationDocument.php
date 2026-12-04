@@ -61,7 +61,7 @@ final class TranslationDocument {
    */
   public static function hasText(array $segments): bool {
     foreach ($segments as $segment) {
-      if ($segment instanceof FileSegment && preg_match('/^[ \t\r\n\f]*\z/', $segment->text) !== 1) {
+      if (preg_match('/^[ \t\r\n\f]*\z/', $segment->text) !== 1) {
         return TRUE;
       }
     }
@@ -111,7 +111,7 @@ final class TranslationDocument {
     }
     $texts = [];
     $counts = [];
-    foreach (TranslationFiles::importTranslations($file, array_values($current)) as $imported) {
+    foreach (TranslationFiles::importTranslations($file, $current) as $imported) {
       $counts[$imported->status] = ($counts[$imported->status] ?? 0) + 1;
       if (($imported->status === ImportedSegment::OK || $imported->status === ImportedSegment::SOURCE_CHANGED) && $imported->text !== NULL) {
         $texts[$imported->key] = $imported->text;

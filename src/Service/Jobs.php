@@ -57,7 +57,7 @@ final class Jobs {
 
   /** The job's service: its checkout setting; continuous jobs always use AI translation. */
   public static function service(JobInterface $job): string {
-    $service = (string) ($job->getSetting('service') ?? 'ai');
+    $service = ((string) $job->getSetting('service') ?: 'ai');
     return !$job->isContinuous() && in_array($service, self::SERVICES, TRUE) ? $service : 'ai';
   }
 
@@ -107,7 +107,7 @@ final class Jobs {
       }
       $sourceCode = Languages::source($job->getRemoteSourceLanguage());
       $targetCode = Languages::target($job->getRemoteTargetLanguage());
-      $politeness = Languages::politeness($targetCode, (string) ($job->getSetting('politeness') ?? Politeness::DEFAULT));
+      $politeness = Languages::politeness($targetCode, ((string) $job->getSetting('politeness') ?: Politeness::DEFAULT));
       $segments = TranslationDocument::segments($items);
       if (!TranslationDocument::hasText($segments)) {
         $job->rejected('Nothing to translate.');
@@ -297,7 +297,7 @@ final class Jobs {
       $leftOut = TranslationDocument::leftOut($imported['counts']);
       $job->addMessage('The translation was received from Supertext.');
       if ($leftOut > 0) {
-        $job->addMessage('@count texts were left out (they were missing or their markup was changed).', ['@count' => $leftOut], 'warning');
+        $job->addMessage('@count texts were left out (they were missing or their markup was changed).', ['@count' => (string) $leftOut], 'warning');
       }
       return 'translated';
     }

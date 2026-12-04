@@ -27,10 +27,10 @@ final class SettingsForm extends ConfigFormBase {
   public function __construct(
     ConfigFactoryInterface $configFactory,
     TypedConfigManagerInterface $typedConfigManager,
-    private readonly Settings $settings,
-    private readonly ReportingService $reporting,
-    private readonly WebhookManager $webhooks,
-    private readonly Messages $messages,
+    protected Settings $settings,
+    protected ReportingService $reporting,
+    protected WebhookManager $webhooks,
+    protected Messages $messages,
   ) {
     parent::__construct($configFactory, $typedConfigManager);
   }

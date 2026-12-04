@@ -107,14 +107,16 @@ final class ReportingService implements DestructableInterface {
    */
   public function sendConfiguration(): ?ReporterResult {
     $extensions = [];
-    foreach ($this->moduleList->getList() as $name => $extension) {
-      if ($name === 'tmgmt_supertext_v2' || ($extension->info['package'] ?? '') === 'Core' || str_starts_with($extension->getPath(), 'core/')) {
+    // Installed modules only (Drupal has no installed-but-disabled state), core and this module left out.
+    foreach ($this->moduleList->getAllInstalledInfo() as $name => $info) {
+      $path = $this->moduleList->getPath((string) $name);
+      if ($name === 'tmgmt_supertext_v2' || ($info['package'] ?? '') === 'Core' || str_starts_with($path, 'core/')) {
         continue;
       }
       $extensions[] = [
-        'name' => $name,
-        'version' => (string) ($extension->info['version'] ?? ''),
-        'active' => (bool) $extension->status,
+        'name' => (string) $name,
+        'version' => (string) ($info['version'] ?? ''),
+        'active' => TRUE,
         'type' => 'module',
       ];
     }

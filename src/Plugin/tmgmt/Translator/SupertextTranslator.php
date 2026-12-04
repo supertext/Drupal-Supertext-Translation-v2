@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\tmgmt_supertext_v2\Plugin\tmgmt\Translator;
 
+use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\tmgmt\Attribute\TranslatorPlugin;
@@ -34,12 +35,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class SupertextTranslator extends TranslatorPluginBase implements ContainerFactoryPluginInterface, ContinuousTranslatorInterface {
 
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, private readonly Jobs $jobs) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected Jobs $jobs, protected LanguageManagerInterface $languageManager) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
-    return new static($configuration, $plugin_id, $plugin_definition, $container->get('tmgmt_supertext_v2.jobs'));
+    return new static($configuration, $plugin_id, $plugin_definition, $container->get('tmgmt_supertext_v2.jobs'), $container->get('language_manager'));
   }
 
   public function checkAvailable(TranslatorInterface $translator) {
@@ -81,7 +82,7 @@ final class SupertextTranslator extends TranslatorPluginBase implements Containe
    */
   public function getDefaultRemoteLanguagesMappings() {
     $out = [];
-    foreach (\Drupal::languageManager()->getLanguages() as $langcode => $language) {
+    foreach (array_keys($this->languageManager->getLanguages()) as $langcode) {
       $code = Languages::suggest($langcode);
       if ($code !== NULL) {
         $out[$langcode] = $code;

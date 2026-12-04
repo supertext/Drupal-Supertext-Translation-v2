@@ -122,7 +122,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     // The user's input: the price button submits no values (#limit_validation_errors).
     $input = $form_state->getUserInput()['settings'] ?? NULL;
     $settings = is_array($input) ? $input : (array) $form_state->getValue('settings', []);
-    $service = (string) ($settings['service'] ?? $job->getSetting('service') ?? 'ai');
+    $service = (string) ($settings['service'] ?? ($job->getSetting('service') ?: 'ai'));
     $mayOrder = $account->hasPermission(Jobs::PERMISSION_REVIEW) && !$job->isContinuous();
     if (!$mayOrder || !in_array($service, Jobs::SERVICES, TRUE)) {
       $service = 'ai';
@@ -152,7 +152,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
       $form['briefing'] = [
         '#type' => 'textarea',
         '#title' => t('Briefing for the linguist'),
-        '#default_value' => (string) ($settings['briefing'] ?? $job->getSetting('briefing') ?? ''),
+        '#default_value' => (string) ($settings['briefing'] ?? $job->getSetting('briefing')),
         '#rows' => 4,
         '#maxlength' => 5000,
         '#required' => TRUE,
@@ -171,7 +171,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
         '#type' => 'select',
         '#title' => t('Form of address'),
         '#options' => [Politeness::DEFAULT => t('Default'), Politeness::MORE => t('Formal'), Politeness::LESS => t('Informal')],
-        '#default_value' => (string) ($settings['politeness'] ?? $job->getSetting('politeness') ?? Politeness::DEFAULT),
+        '#default_value' => (string) ($settings['politeness'] ?? ($job->getSetting('politeness') ?: Politeness::DEFAULT)),
       ];
     }
 

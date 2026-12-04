@@ -9,6 +9,19 @@ parameters:
   paths:
     - src
     - tmgmt_supertext_v2.module
+    - tmgmt_supertext_v2.install
   excludePaths:
     - src/Sdk/*
     - src/PluginHealth/*
+  ignoreErrors:
+    # TMGMT creates a provider's UI class with `new`, not through the container, so it can't take services.
+    -
+      identifier: globalDrupalDependencyInjection.useDependencyInjection
+      path: src/SupertextTranslatorUi.php
+    # TMGMT's phpdoc says int; the remote identifiers and remote data are strings (Supertext's ids are).
+    -
+      message: '#^Parameter \#2 \$remote_identifier_1 of method Drupal\\tmgmt\\JobItemInterface::addRemoteMapping\(\) expects int\|null, string given\.$#'
+      path: src/Service/Jobs.php
+    -
+      message: '#^Parameter \#2 \$value of method Drupal\\tmgmt\\RemoteMappingInterface::addRemoteData\(\) expects int, string given\.$#'
+      path: src/Service/Jobs.php

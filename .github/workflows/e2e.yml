@@ -82,6 +82,7 @@ jobs:
             export SUPERTEXT_API_KEY=st_live_stand_in SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/
           fi
           cd "$RUNNER_TEMP/site"
+          # shellcheck disable=SC2016 # PHP code, not shell variables
           vendor/bin/drush ev '$n = \Drupal\node\Entity\Node::load(1); foreach (["de", "fr"] as $l) { if ($n->hasTranslation($l)) { $n->removeTranslation($l); } } $n->save();'
           php -S 127.0.0.1:8888 -t "$PWD/web" "$PWD/web/.ht.router.php" > "$RUNNER_TEMP/php.log" 2>&1 &
           sleep 2
