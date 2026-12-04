@@ -14,6 +14,10 @@ Whole rich-text fields are sent in one piece, so sentences keep their bold words
 
 Requires Drupal 10.3 or 11, PHP 8.2+, and TMGMT 1.20+. You need a Supertext account and an API key: No Supertext account yet? Create one at [supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
 
+## Demo
+
+A Drupal 11 demo with TMGMT and this module runs at https://drupal-tmgmt-v2-production-59a6d3f6.up.railway.app (on Supertext's staging API; accounts for Supertext staff). How it is built: [Developer guide → Demo](docs/DEVELOPER.md#demo-railway).
+
 ## Documentation
 
 - [Installation guide](docs/INSTALLATION.md): install, API key, language mapping, callbacks, all settings, troubleshooting.
