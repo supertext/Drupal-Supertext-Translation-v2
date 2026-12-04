@@ -25,7 +25,7 @@ jobs:
       # The unit tests need no Drupal: PHPUnit alone, outside the module (Drupal core's own PHPUnit
       # constraints would clash with a dev requirement here).
       - name: PHPUnit
-        run: composer require --working-dir="$RUNNER_TEMP/tools" --no-interaction --no-progress phpunit/phpunit:^11.5
+        run: mkdir -p "$RUNNER_TEMP/tools" && composer require --working-dir="$RUNNER_TEMP/tools" --no-interaction --no-progress phpunit/phpunit:^11.5
       - name: Lint
         run: |
           find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
