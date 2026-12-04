@@ -22,13 +22,17 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: sodium, intl
           coverage: none
-      - run: composer install --no-interaction --no-progress
+      # The unit tests need no Drupal: PHPUnit alone, outside the module (Drupal core's own PHPUnit
+      # constraints would clash with a dev requirement here).
+      - name: PHPUnit
+        run: composer require --working-dir="$RUNNER_TEMP/tools" --no-interaction --no-progress phpunit/phpunit:^11.5
       - name: Lint
         run: |
           find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
           php -l tmgmt_supertext_v2.module > /dev/null
           php -l tmgmt_supertext_v2.install > /dev/null
-      - run: vendor/bin/phpunit
+      - name: Unit tests
+        run: PHPUNIT_AUTOLOAD="$RUNNER_TEMP/tools/vendor/autoload.php" php "$RUNNER_TEMP/tools/vendor/bin/phpunit"
 
   phpstan:
     name: PHPStan

@@ -112,7 +112,7 @@ The stand-in (`tests/stand-in/stand-in.mjs`, Node 22, no dependencies) answers `
 
 ## Tests
 
-- **Unit** (`tests/src/Unit`, no Drupal needed): `composer install && vendor/bin/phpunit`. The translation file round trip and markup check, language codes, webhook secret and signature, Plugin Health (one `extensions` report with the languages, nothing while reports are off, the key check against `account`), prices, and the interface translations (`TranslationsTest`: every string of the code in de/fr/it, the same placeholders and links in every language).
+- **Unit** (`tests/src/Unit`, no Drupal needed): PHPUnit 11 from anywhere, e.g. `composer require --working-dir=/tmp/tools phpunit/phpunit:^11.5`, then `PHPUNIT_AUTOLOAD=/tmp/tools/vendor/autoload.php php /tmp/tools/vendor/bin/phpunit` (`tests/bootstrap.php` autoloads the module's classes itself). PHPUnit isn't a dev requirement of the module: Drupal core's own PHPUnit constraints clash with it. The translation file round trip and markup check, language codes, webhook secret and signature, Plugin Health (one `extensions` report with the languages, nothing while reports are off, the key check against `account`), prices, and the interface translations (`TranslationsTest`: every string of the code in de/fr/it, the same placeholders and links in every language).
 - **End to end** (`tests/e2e`): `setup.php` prepares a site (languages, Article, a sample node, the provider with the mapping en → en-US, de → de-CH, fr → fr-CH and the key from `SUPERTEXT_API_KEY`); `flow.php -- <service> <target> [seconds]` creates a job for node 1, submits it, waits for the translation (the webhook, or `WAIT_MODE=fetch`), checks that it arrived with the link intact, accepts it and checks the node's translation.
 
 ## Docs screenshots
@@ -133,7 +133,7 @@ LOGIN_URL="$(cd ../../../drupal-site && vendor/bin/drush uli --uri=http://127.0.
 
 ## Dependency updates
 
-Dependabot (`.github/dependabot.yml`) opens weekly pull requests for Composer (PHPUnit; majors from 12 need PHP 8.3, ignored), npm in `tests/docs` (Playwright) and GitHub Actions, minor and patch grouped. `dependabot-merge.yml` merges minor and patch package updates once every other check passed; GitHub Actions updates and majors stay for a person. Drupal core and TMGMT aren't locked here: the module declares `^10.3 || ^11` and `drupal/tmgmt ^1.20`, CI builds against the newest.
+Dependabot (`.github/dependabot.yml`) opens weekly pull requests for Composer (the Drupal constraints; `composer.json` names packages.drupal.org so they resolve), npm in `tests/docs` (Playwright) and GitHub Actions, minor and patch grouped. `dependabot-merge.yml` merges minor and patch package updates once every other check passed; GitHub Actions updates and majors stay for a person. Drupal core and TMGMT aren't locked here: the module declares `^10.3 || ^11` and `drupal/tmgmt ^1.20`, CI builds against the newest.
 
 ## Releasing
 
@@ -146,4 +146,5 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests for Composer (P
 - No Railway demo yet (the other plugins have one; the existing `Drupal-Supertext-Translation` demo runs the drupal.org module). To do: a demo with `DEMO_ADMIN_*`/`DEMO_EDITOR_*` accounts, public https so callbacks arrive.
 - TMGMT's `#escape` placeholders (protected strings inside texts) aren't passed to Supertext as protected; the text around them is translated as usual.
 - Verification and Optimisation orders can't be cancelled through the API.
+- The live API v2 sometimes ends a short plain text with a full stop it didn't have (first live run, 4 December 2026: the title *Welcome to our Swiss bakery* came back as *Willkommen in unserer Schweizer Bäckerei.*). The review step catches it; to report to Supertext / handle in the SDK if it recurs.
 - Not on drupal.org yet; installed from GitHub (Composer VCS repository or release archive).

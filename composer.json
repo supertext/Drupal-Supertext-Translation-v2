@@ -35,17 +35,6 @@
       "name": "tmgmt_supertext_v2"
     }
   },
-  "require-dev": {
-    "phpunit/phpunit": "^11.5"
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Drupal\\Tests\\tmgmt_supertext_v2\\": "tests/src/"
-    }
-  },
-  "scripts": {
-    "test": "phpunit --colors=always"
-  },
   "config": {
     "sort-packages": true
   },

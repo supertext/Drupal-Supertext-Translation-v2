@@ -280,7 +280,7 @@ final class Jobs {
     try {
       $reference = (string) $mapping->getRemoteData('reference');
       $item = $mapping->getJobItem();
-      $data = str_starts_with($reference, 'tmgmt-item:') && $item instanceof JobItemInterface
+      $data = str_starts_with($reference, 'tmgmt-item:')
         ? $this->data->filterTranslatable([$item->id() => $item->getData()])
         : $this->data->filterTranslatable($job->getData());
       $imported = TranslationDocument::import($content, (string) $mapping->getRemoteData('document'), $reference, TranslationDocument::segments($data));
