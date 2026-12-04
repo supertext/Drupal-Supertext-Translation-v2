@@ -59,6 +59,39 @@ TMGMT's flattened data keys (`<item id>][<field>][<delta>][<property>`) are the 
 
 Remote mapping (`tmgmt_remote`) on the job's first item: `remote_identifier_1` = Supertext `file_id` or `translation_id`, `remote_identifier_2` = service, `word_count`, `currency`, `remote_data` = `document` (the uploaded file: restores a lost head), `reference`, `uid`, `price`, `due`, `service_label`, then `written` (timestamp) and `failed` (message).
 
+## Demo (Railway)
+
+`demo/` builds a Drupal 11 site with TMGMT and the module **from this checkout** (`demo/Dockerfile`, build context the repository root; Drupal, Drush and TMGMT fixed in `demo/composer.lock`). It runs as the service **Drupal-TMGMT-v2** in the Railway project `supertext-cms-demos-php` (region `ams`, Dockerfile path `demo/Dockerfile`, health check `/healthz`, a static file), deployed on every push to `main`, with its own database on the shared **MySQL-8** service. Its public https address means Supertext's callbacks arrive: the whole flow can be tried there.
+
+On every start `demo/docker/entrypoint.sh`:
+
+1. Waits for MySQL and creates the database (`DRUPAL_DB_NAME`) if it's missing.
+2. Installs Drupal once (standard profile; the installer's account `supertext` gets a random password and is blocked), then the page and article content types and the content editor role from core recipes.
+3. Installs language, content translation, locale, TMGMT, `tmgmt_content` and the module; interface translations from local files only (`locale.settings` `translation.use_source: local`), the module's German, French and Italian imported.
+4. Runs `demo/docker/setup.php`: languages de, fr, it; translatable pages and articles; the editor role (TMGMT permissions; **no** *Order Verification and Optimisation*, which stays with the administrator because those orders are paid); the accounts; the provider `supertext_v2` (mapping en → en-US, de → de-CH, fr → fr-CH, it → it-CH, its API key left empty: the module reads `SUPERTEXT_API_KEY`); five sample pages and articles once.
+5. Passes the `SUPERTEXT_*` variables to Apache (the callbacks run there) and starts it.
+
+| Variable | Required | |
+| --- | --- | --- |
+| `DATABASE_URL` (or `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`) | yes | MySQL server, `mysql://user:pass@host:port/db` |
+| `DRUPAL_DB_NAME` | no | Database name (default: the path of `DATABASE_URL`); created if missing |
+| `DRUPAL_HASH_SALT` | recommended | Long random value: keeps sessions and the encrypted webhook secret valid across redeploys (without it, derived from `DATABASE_URL`) |
+| `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | recommended | Administrator, user name `admin` |
+| `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | recommended | Content editor (TMGMT jobs, AI translation), user name `editor` |
+| `SUPERTEXT_API_KEY` | yes, to translate | Workspace key (`st_live_…`) for API v2 |
+| `SUPERTEXT_CALLBACK_URL` | no | Public address for callbacks; default `https://$RAILWAY_PUBLIC_DOMAIN` |
+
+Accounts are created once and **never changed afterwards** (no password resets from variables, no duplicates on restart); a password Drupal rejects skips that account with a warning; the log names the variable, never the password. There is no first-run admin screen: the installer runs unattended. Values live only in Railway's variables (on Railway the `DEMO_*` values are references to the shared ones, e.g. `${{Drupal.DEMO_ADMIN_EMAIL}}`). Template: `demo/.env.example`.
+
+Locally (with a MySQL container on a Docker network `demo`):
+
+```bash
+docker build -f demo/Dockerfile -t tmgmt-supertext-v2-demo .
+docker run --rm --network demo -p 8080:8080 --env-file demo/.env.local tmgmt-supertext-v2-demo
+```
+
+Without a public https address no callback arrives locally: use *Fetch translation*, or the stand-in with `SUPERTEXT_API_URL`, `SUPERTEXT_ALLOW_PRIVATE_CALLBACK=1` and `SUPERTEXT_CALLBACK_URL`.
+
 ## Supertext API protocol
 
 API v2 only (`https://api-platform.supertext.com/v1/`, staging and testing by the provider's *Supertext API* setting; `SUPERTEXT_API_URL` overrides it for stand-ins), workspace keys sent as `Authorization: Bearer st_live_…` (a pasted `Bearer ` prefix is removed). Everything goes through the SDK's `V2\Client`:
@@ -143,7 +176,6 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests for Composer (t
 
 ## Known limitations / roadmap
 
-- No Railway demo yet (the other plugins have one; the existing `Drupal-Supertext-Translation` demo runs the drupal.org module). To do: a demo with `DEMO_ADMIN_*`/`DEMO_EDITOR_*` accounts, public https so callbacks arrive.
 - TMGMT's `#escape` placeholders (protected strings inside texts) aren't passed to Supertext as protected; the text around them is translated as usual.
 - Verification and Optimisation orders can't be cancelled through the API.
 - The live API v2 sometimes ends a short plain text with a full stop it didn't have (first live run, 4 December 2026: the title *Welcome to our Swiss bakery* came back as *Willkommen in unserer Schweizer Bäckerei.*). The review step catches it; to report to Supertext / handle in the SDK if it recurs.

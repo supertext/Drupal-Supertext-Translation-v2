@@ -11,6 +11,18 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+  # The demo's Drupal, Drush and TMGMT (demo/composer.lock): patch and minor updates, so security
+  # releases of core reach the demo.
+  - package-ecosystem: "composer"
+    directory: "/demo"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: "npm"
     directories: ["/tests/docs"]
     cooldown:

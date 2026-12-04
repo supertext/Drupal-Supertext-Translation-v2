@@ -12,3 +12,4 @@ All notable changes to this module. Versions follow [Semantic Versioning](https:
 - Continuous jobs (AI translation).
 - Supertext Plugin Health: version reports, API key check, ping, *Send configuration to Supertext*; settings page under Translation → Settings → Supertext with the module's version.
 - Interface in English, German, French and Italian.
+- Demo on Railway (`demo/`): Drupal 11 with TMGMT and the module, languages de/fr/it, sample content, demo accounts from variables, callbacks over the demo's public https address.
