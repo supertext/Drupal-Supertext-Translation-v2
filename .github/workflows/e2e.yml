@@ -1,0 +1,157 @@
+name: E2E
+
+# Against the REAL Supertext API v2 (secret SUPERTEXT_API_KEY_V2):
+# 1. an AI translation of the sample article end to end. GitHub's runner can't be called back, so
+#    the run fetches the result like the job page's "Fetch translation" (the callbacks themselves are
+#    tested against the stand-in in CI). Verification and Optimisation are paid and only quoted.
+# 2. the docs screenshots (tests/docs) with real translations; without the secret (forks) against
+#    the stand-in. Version reports always go to the stand-in. Changed images are committed to main.
+# See "End-to-end tests" and "Docs screenshots" in docs/DEVELOPER.md.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tests/e2e/**'
+      - '.github/workflows/e2e.yml'
+  schedule:
+    - cron: '23 5 * * 1' # Mondays, 05:23 UTC
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tmgmt_supertext_v2.*'
+      - 'composer.json'
+      - 'tests/**'
+      - '.github/workflows/e2e.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    name: E2E (live API) and screenshots
+    runs-on: ubuntu-latest
+    outputs:
+      images-changed: ${{ steps.images.outputs.changed }}
+    env:
+      SUPERTEXT_REPORT_URL: http://127.0.0.1:8766/report
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: sodium, intl, gd, pdo_sqlite
+          coverage: none
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Drupal site with TMGMT and the module
+        run: SITE="$RUNNER_TEMP/site" scripts/ci-site.sh
+
+      - name: Start the stand-in (version reports; the API without the secret)
+        run: node tests/stand-in/stand-in.mjs > "$RUNNER_TEMP/stand-in.log" 2>&1 &
+
+      - name: AI translation with the live API
+        id: live
+        env:
+          SUPERTEXT_API_KEY: ${{ secrets.SUPERTEXT_API_KEY_V2 }}
+        run: |
+          if [ -z "$SUPERTEXT_API_KEY" ]; then
+            echo "::warning::Secret SUPERTEXT_API_KEY_V2 is not set: the live run is skipped."
+            exit 0
+          fi
+          cd "$RUNNER_TEMP/site"
+          WAIT_MODE=fetch vendor/bin/drush php:script "$GITHUB_WORKSPACE/tests/e2e/flow.php" -- ai de 300
+
+      - name: Docs screenshots
+        id: shots
+        env:
+          LIVE_KEY: ${{ secrets.SUPERTEXT_API_KEY_V2 }}
+        run: |
+          if [ -n "$LIVE_KEY" ]; then
+            export SUPERTEXT_API_KEY="$LIVE_KEY"
+          else
+            echo "::warning::Secret SUPERTEXT_API_KEY_V2 is not set: screenshots show the stand-in's translations."
+            export SUPERTEXT_API_KEY=st_live_stand_in SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/
+          fi
+          cd "$RUNNER_TEMP/site"
+          vendor/bin/drush ev '$n = \Drupal\node\Entity\Node::load(1); foreach (["de", "fr"] as $l) { if ($n->hasTranslation($l)) { $n->removeTranslation($l); } } $n->save();'
+          php -S 127.0.0.1:8888 -t "$PWD/web" "$PWD/web/.ht.router.php" > "$RUNNER_TEMP/php.log" 2>&1 &
+          sleep 2
+          LOGIN_URL="$(vendor/bin/drush uli --uri=http://127.0.0.1:8888 --no-browser)"
+          cd "$GITHUB_WORKSPACE/tests/docs"
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          LOGIN_URL="$LOGIN_URL" BASE_URL=http://127.0.0.1:8888 node screenshots.mjs
+
+      - name: Did the screenshots change?
+        id: images
+        if: (success() || failure()) && steps.shots.outcome == 'success'
+        run: |
+          if [ -n "$(git status --porcelain docs/images)" ]; then
+            git status --short docs/images
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the screenshots
+        if: steps.images.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-images
+          path: docs/images/
+
+      - name: Logs
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/stand-in.log" "$RUNNER_TEMP/php.log" || true
+
+  screenshots-commit:
+    name: Commit the new screenshots
+    needs: e2e
+    if: needs.e2e.outputs.images-changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 20
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-images
+          path: docs/images/
+
+      # Straight to main, no pull request; a push with the workflow's own token starts no other workflow.
+      - name: Commit the images to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/images
+          if git diff --cached --quiet; then
+            echo "The screenshots on main are already up to date."
+            exit 0
+          fi
+          git commit -q -m "Docs: regenerate screenshots" -m "Made by the E2E workflow: $RUN_URL"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          for attempt in 1 2 3; do
+            if git push -q "$remote" HEAD:main; then exit 0; fi
+            echo "main moved on (attempt $attempt): rebasing the screenshot commit"
+            git pull -q --rebase "$remote" main
+          done
+          exit 1

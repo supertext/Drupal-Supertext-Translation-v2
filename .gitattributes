@@ -1,0 +1,10 @@
+# Left out of release archives (git archive / Composer dist): only what a site needs.
+/.github export-ignore
+/tests export-ignore
+/scripts export-ignore
+/docs/images export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon export-ignore
+/phpstan-baseline.neon export-ignore
+/.lycheeignore export-ignore
+/CLAUDE.md export-ignore

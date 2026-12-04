@@ -1,0 +1,39 @@
+services:
+  _defaults:
+    autowire: true
+  logger.channel.tmgmt_supertext_v2:
+    parent: logger.channel_base
+    arguments: ['tmgmt_supertext_v2']
+  tmgmt_supertext_v2.settings:
+    class: Drupal\tmgmt_supertext_v2\Service\Settings
+  Drupal\tmgmt_supertext_v2\Service\Settings: '@tmgmt_supertext_v2.settings'
+  tmgmt_supertext_v2.client_factory:
+    class: Drupal\tmgmt_supertext_v2\Service\ClientFactory
+  Drupal\tmgmt_supertext_v2\Service\ClientFactory: '@tmgmt_supertext_v2.client_factory'
+  tmgmt_supertext_v2.webhooks:
+    class: Drupal\tmgmt_supertext_v2\Service\WebhookManager
+    arguments:
+      $logger: '@logger.channel.tmgmt_supertext_v2'
+  Drupal\tmgmt_supertext_v2\Service\WebhookManager: '@tmgmt_supertext_v2.webhooks'
+  tmgmt_supertext_v2.jobs:
+    class: Drupal\tmgmt_supertext_v2\Service\Jobs
+    arguments:
+      $data: '@tmgmt.data'
+      $lock: '@lock'
+      $logger: '@logger.channel.tmgmt_supertext_v2'
+  Drupal\tmgmt_supertext_v2\Service\Jobs: '@tmgmt_supertext_v2.jobs'
+  tmgmt_supertext_v2.deferred:
+    class: Drupal\tmgmt_supertext_v2\Service\DeferredChecks
+    arguments:
+      $logger: '@logger.channel.tmgmt_supertext_v2'
+    tags:
+      - { name: needs_destruction }
+  Drupal\tmgmt_supertext_v2\Service\DeferredChecks: '@tmgmt_supertext_v2.deferred'
+  tmgmt_supertext_v2.reporting:
+    class: Drupal\tmgmt_supertext_v2\Service\ReportingService
+    tags:
+      - { name: needs_destruction }
+  Drupal\tmgmt_supertext_v2\Service\ReportingService: '@tmgmt_supertext_v2.reporting'
+  tmgmt_supertext_v2.messages:
+    class: Drupal\tmgmt_supertext_v2\Service\Messages
+  Drupal\tmgmt_supertext_v2\Service\Messages: '@tmgmt_supertext_v2.messages'

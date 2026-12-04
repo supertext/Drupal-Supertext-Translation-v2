@@ -1,0 +1,4 @@
+admin:
+  css:
+    theme:
+      css/tmgmt-supertext-v2.css: {}

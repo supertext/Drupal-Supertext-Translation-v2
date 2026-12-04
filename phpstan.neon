@@ -1,0 +1,14 @@
+# PHPStan for the module's own code, run from a Drupal site with the module installed
+# (scripts/ci-site.sh with EXTRA="mglaman/phpstan-drupal phpstan/phpstan phpstan/extension-installer",
+# see docs/DEVELOPER.md → Code quality and security checks). The bundled SDK and Plugin Health copies
+# have their own checks in their repositories.
+includes:
+  - phpstan-baseline.neon
+parameters:
+  level: 5
+  paths:
+    - src
+    - tmgmt_supertext_v2.module
+  excludePaths:
+    - src/Sdk/*
+    - src/PluginHealth/*

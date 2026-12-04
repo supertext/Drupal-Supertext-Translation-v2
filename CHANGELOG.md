@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to this module. Versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+- First version: Supertext as a provider for Drupal's Translation Management Tool (TMGMT), on the Supertext API v2 only.
+- Three services at checkout: AI translation, Verification and Optimisation (with a briefing) by a Supertext linguist; price, words and expected delivery shown before ordering, with a required order confirmation. Form of address per job.
+- Finished translations arrive by callback for every service (signed Supertext webhooks, registered automatically per API key and site address); *Fetch translation* on the job for sites Supertext can't reach.
+- Whole rich-text fields are translated in context; only the source's markup is accepted back.
+- Language mapping through TMGMT's remote languages mappings, with Supertext's codes suggested.
+- Continuous jobs (AI translation).
+- Supertext Plugin Health: version reports, API key check, ping, *Send configuration to Supertext*; settings page under Translation → Settings → Supertext with the module's version.
+- Interface in English, German, French and Italian.

@@ -1,0 +1,21 @@
+tmgmt_supertext_v2.settings:
+  type: config_object
+  label: 'Supertext (TMGMT) settings'
+  mapping:
+    callback_url:
+      type: string
+      label: 'Public address of this site for Supertext callbacks (empty: the address of the request)'
+    version_reports:
+      type: boolean
+      label: 'Send version information to Supertext'
+
+tmgmt.translator.settings.supertext_v2:
+  type: tmgmt.translator_base
+  label: 'Supertext provider settings'
+  mapping:
+    api_key:
+      type: string
+      label: 'Supertext API key (workspace key)'
+    environment:
+      type: string
+      label: 'Supertext API: live, staging or testing'

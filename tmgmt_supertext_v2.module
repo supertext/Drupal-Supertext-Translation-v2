@@ -1,0 +1,34 @@
+<?php
+
+/**
+ * @file
+ * Supertext provider for the Translation Management Tool (API v2).
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_help().
+ */
+function tmgmt_supertext_v2_help(string $route_name, RouteMatchInterface $route_match): ?string {
+  if ($route_name === 'help.page.tmgmt_supertext_v2' || $route_name === 'tmgmt_supertext_v2.settings') {
+    return '<p>' . t('Supertext translates your translation jobs: by AI, or by AI checked (Verification) or improved (Optimisation) by a Supertext linguist. Add a provider with the plugin <em>Supertext</em> under <a href=":providers">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review.', [':providers' => Url::fromRoute('entity.tmgmt_translator.collection')->toString()]) . '</p>';
+  }
+  return NULL;
+}
+
+/**
+ * Implements hook_locale_translation_projects_alter().
+ *
+ * The module's own interface translations (German, French, Italian) are in its translations folder,
+ * wherever the module is installed.
+ */
+function tmgmt_supertext_v2_locale_translation_projects_alter(array &$projects): void {
+  if (isset($projects['tmgmt_supertext_v2'])) {
+    $path = \Drupal::service('extension.list.module')->getPath('tmgmt_supertext_v2');
+    $projects['tmgmt_supertext_v2']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
+  }
+}

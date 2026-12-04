@@ -1,0 +1,12 @@
+{
+  "name": "tmgmt-supertext-v2-docs",
+  "private": true,
+  "type": "module",
+  "description": "Screenshots for docs/ from a running test site (see docs/DEVELOPER.md → Docs screenshots)",
+  "scripts": {
+    "screenshots": "node screenshots.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}

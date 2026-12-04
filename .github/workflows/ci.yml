@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sodium, intl
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: Lint
+        run: find src tests tmgmt_supertext_v2.module -name '*.php' -o -name '*.module' | xargs -n1 php -l > /dev/null
+      - run: vendor/bin/phpunit
+
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: sodium, intl, gd, pdo_sqlite
+          coverage: none
+      - name: Drupal site with TMGMT and the module
+        env:
+          EXTRA: mglaman/phpstan-drupal phpstan/phpstan phpstan/extension-installer
+        run: SITE="$RUNNER_TEMP/site" scripts/ci-site.sh
+      - name: PHPStan (level 5)
+        run: |
+          cd "$RUNNER_TEMP/site"
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github \
+            -c "$RUNNER_TEMP/site/web/modules/contrib/tmgmt_supertext_v2/phpstan.neon"
+
+  e2e-stand-in:
+    name: E2E (stand-in, webhooks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: sodium, intl, gd, pdo_sqlite
+          coverage: none
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Drupal site with TMGMT and the module
+        run: SITE="$RUNNER_TEMP/site" scripts/ci-site.sh
+      - name: AI translation, Verification and Optimisation through Supertext's callbacks
+        env:
+          SUPERTEXT_API_URL: http://127.0.0.1:8766/v1/
+          SUPERTEXT_API_KEY: st_live_stand_in
+          SUPERTEXT_ALLOW_PRIVATE_CALLBACK: '1'
+          SUPERTEXT_CALLBACK_URL: http://127.0.0.1:8888
+          SUPERTEXT_VERSION_REPORTS: '0'
+        run: |
+          node tests/stand-in/stand-in.mjs > "$RUNNER_TEMP/stand-in.log" 2>&1 &
+          cd "$RUNNER_TEMP/site"
+          php -S 127.0.0.1:8888 -t "$PWD/web" "$PWD/web/.ht.router.php" > "$RUNNER_TEMP/php.log" 2>&1 &
+          sleep 2
+          flow="$GITHUB_WORKSPACE/tests/e2e/flow.php"
+          vendor/bin/drush php:script "$flow" -- ai de 60
+          vendor/bin/drush php:script "$flow" -- verification fr 60
+          vendor/bin/drush php:script "$flow" -- optimisation de 60
+          WAIT_MODE=fetch vendor/bin/drush php:script "$flow" -- ai fr 60
+      - if: failure()
+        run: tail -50 "$RUNNER_TEMP/stand-in.log" "$RUNNER_TEMP/php.log"

@@ -1,0 +1,6 @@
+tmgmt_supertext_v2.settings:
+  title: 'Supertext'
+  description: 'Callbacks and Supertext Plugin Health of the Supertext provider.'
+  route_name: tmgmt_supertext_v2.settings
+  parent: tmgmt.admin_tmgmt
+  weight: 20

@@ -1,0 +1,27 @@
+tmgmt_supertext_v2.settings:
+  path: '/admin/tmgmt/supertext'
+  defaults:
+    _form: '\Drupal\tmgmt_supertext_v2\Form\SettingsForm'
+    _title: 'Supertext'
+  requirements:
+    _permission: 'administer tmgmt'
+
+tmgmt_supertext_v2.webhook:
+  path: '/tmgmt-supertext/webhook'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\tmgmt_supertext_v2\Controller\WebhookController::receive'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+tmgmt_supertext_v2.ping:
+  path: '/tmgmt-supertext/ping'
+  methods: [GET]
+  defaults:
+    _controller: '\Drupal\tmgmt_supertext_v2\Controller\PingController::ping'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

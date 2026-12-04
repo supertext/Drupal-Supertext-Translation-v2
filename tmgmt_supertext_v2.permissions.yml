@@ -1,0 +1,4 @@
+order supertext verification and optimisation:
+  title: 'Order Verification and Optimisation from Supertext'
+  description: 'Choose Verification or Optimisation by a Supertext linguist when submitting a job to a Supertext provider. These orders are paid from the Supertext workspace; without this permission only AI translation is offered.'
+  restrict access: true

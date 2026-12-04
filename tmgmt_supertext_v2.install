@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for the Supertext provider.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ */
+function tmgmt_supertext_v2_uninstall(): void {
+  // The callback registrations (with their encrypted secrets) and the reporter's state.
+  \Drupal::state()->deleteMultiple(['tmgmt_supertext_v2.webhooks', 'tmgmt_supertext_v2.reporter']);
+}

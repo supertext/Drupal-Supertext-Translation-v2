@@ -1,0 +1,4 @@
+.tmgmt-supertext-status { display: inline-block; padding: .25em .75em; border-radius: .5em; }
+.tmgmt-supertext-status--ok { background: #e1f4e6; color: #145c2a; }
+.tmgmt-supertext-status--error { background: #fde3e3; color: #8a1c1c; }
+.tmgmt-supertext-price { max-width: 60em; }

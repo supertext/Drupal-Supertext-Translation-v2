@@ -1,0 +1,37 @@
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      # PHPUnit 12 and later need PHP 8.3+; the module supports PHP 8.2 (CI tests 8.2).
+      - dependency-name: "phpunit/phpunit"
+        versions: [">=12"]
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "npm"
+    directories: ["/tests/docs"]
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
