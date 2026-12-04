@@ -61,7 +61,7 @@ Remote mapping (`tmgmt_remote`) on the job's first item: `remote_identifier_1` =
 
 ## Demo (Railway)
 
-`demo/` builds a Drupal 11 site with TMGMT and the module **from this checkout** (`demo/Dockerfile`, build context the repository root; Drupal, Drush and TMGMT fixed in `demo/composer.lock`). It runs as the service **Drupal-TMGMT-v2** in the Railway project `supertext-cms-demos-php` (region `ams`, Dockerfile path `demo/Dockerfile`, health check `/healthz`, a static file), deployed on every push to `main`, with its own database on the shared **MySQL-8** service. Its public https address means Supertext's callbacks arrive: the whole flow can be tried there.
+`demo/` builds a Drupal 11 site with TMGMT and the module **from this checkout** (`demo/Dockerfile`, build context the repository root; Drupal, Drush and TMGMT fixed in `demo/composer.lock`). It runs as the service **Drupal-TMGMT-v2** in the Railway project `supertext-cms-demos` (next to the Craft demo, whose Supertext variables it references; region `ams`, Dockerfile path `demo/Dockerfile`, health check `/healthz`, a static file), deployed on every push to `main`, with its own database `tmgmt_supertext_v2` on the project's shared **MySQL** service. Its public https address means Supertext's callbacks arrive: the whole flow can be tried there.
 
 On every start `demo/docker/entrypoint.sh`:
 
@@ -79,9 +79,10 @@ On every start `demo/docker/entrypoint.sh`:
 | `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | recommended | Administrator, user name `admin` |
 | `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | recommended | Content editor (TMGMT jobs, AI translation), user name `editor` |
 | `SUPERTEXT_API_KEY` | yes, to translate | Workspace key (`st_live_…`) for API v2 |
+| `SUPERTEXT_ENVIRONMENT` | no | The provider's *Supertext API*: `live`, `staging` or `testing`, set on every start (the key must belong to it). On Railway `staging` with the staging key, like the Craft demo |
 | `SUPERTEXT_CALLBACK_URL` | no | Public address for callbacks; default `https://$RAILWAY_PUBLIC_DOMAIN` |
 
-Accounts are created once and **never changed afterwards** (no password resets from variables, no duplicates on restart); a password Drupal rejects skips that account with a warning; the log names the variable, never the password. There is no first-run admin screen: the installer runs unattended. Values live only in Railway's variables (on Railway the `DEMO_*` values are references to the shared ones, e.g. `${{Drupal.DEMO_ADMIN_EMAIL}}`). Template: `demo/.env.example`.
+Accounts are created once and **never changed afterwards** (no password resets from variables, no duplicates on restart); a password Drupal rejects skips that account with a warning; the log names the variable, never the password. There is no first-run admin screen: the installer runs unattended. Values live only in Railway's variables (on Railway the `DEMO_*` values and the key are references to the Craft demo's, e.g. `${{CraftCMS.DEMO_ADMIN_EMAIL}}` and `${{CraftCMS.SUPERTEXT_API_KEY_V2_STAGING}}`). Template: `demo/.env.example`.
 
 Locally (with a MySQL container on a Docker network `demo`):
 

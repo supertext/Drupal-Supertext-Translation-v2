@@ -114,6 +114,12 @@ foreach (['en' => 'en-US', 'de' => 'de-CH', 'fr' => 'fr-CH', 'it' => 'it-CH'] as
   }
 }
 $translator->set('remote_languages_mappings', $mappings);
+// SUPERTEXT_ENVIRONMENT (live, staging or testing) sets the provider's Supertext API on every start.
+$environment = (string) getenv('SUPERTEXT_ENVIRONMENT');
+if (in_array($environment, ['live', 'staging', 'testing'], TRUE) && $translator->getSetting('environment') !== $environment) {
+  $translator->setSetting('environment', $environment);
+  $changed = TRUE;
+}
 if ((int) $translator->get('weight') !== -10) {
   $translator->set('weight', -10);
   $changed = TRUE;
