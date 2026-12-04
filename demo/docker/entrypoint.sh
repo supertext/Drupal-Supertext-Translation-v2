@@ -12,7 +12,9 @@ if [ -z "$DATABASE_URL" ]; then
     echo "DATABASE_URL (or MYSQLHOST etc.) is not set" >&2
     exit 1
 fi
-[ -n "$DRUPAL_HASH_SALT" ] || echo "Warning: DRUPAL_HASH_SALT is not set; the salt is derived from DATABASE_URL."
+if [ "${#DRUPAL_HASH_SALT}" -lt 32 ] || case "$DRUPAL_HASH_SALT" in *'${{'*) true;; *) false;; esac; then
+    echo "Warning: DRUPAL_HASH_SALT is missing, shorter than 32 characters or an unresolved template; set a long random value."
+fi
 [ -n "$SUPERTEXT_API_KEY" ] || echo "Warning: SUPERTEXT_API_KEY is not set; enter the key in the Supertext provider."
 # The public address for Supertext's callbacks (Railway's domain, https).
 if [ -z "$SUPERTEXT_CALLBACK_URL" ] && [ -n "$RAILWAY_PUBLIC_DOMAIN" ]; then
