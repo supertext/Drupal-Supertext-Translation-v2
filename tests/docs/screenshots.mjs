@@ -78,8 +78,16 @@ await page.waitForLoadState('networkidle');
 await page.waitForTimeout(500);
 await page.getByLabel('Briefing for the linguist').fill('Warm, friendly tone for families. Keep product names in English.');
 await page.getByRole('button', { name: 'Get price' }).click();
-await page.waitForLoadState('networkidle');
-await page.locator('.tmgmt-supertext-price p').first().waitFor({ timeout: 60000 });
+// Wait for the quote itself: before the click the price area already holds "Enter the briefing to get the price.",
+// so waiting for any paragraph there took the screenshot while the request was still running.
+await page.waitForFunction(
+  () => !document.querySelector('.ajax-progress') && document.querySelector('.tmgmt-supertext-price strong, .tmgmt-supertext-price .messages--error'),
+  null,
+  { timeout: 120000 },
+);
+if (await page.locator('.tmgmt-supertext-price .messages--error').count()) {
+  throw new Error(`No price for the Optimisation screenshot: ${await page.locator('.tmgmt-supertext-price .messages--error').innerText()}`);
+}
 await shot('06-checkout-optimisation.png', 'details[data-drupal-selector="edit-translator-wrapper"], #tmgmt-ui-translator-wrapper');
 // Only the (free) quote: an order would be paid with a real key. The job stays unprocessed.
 
