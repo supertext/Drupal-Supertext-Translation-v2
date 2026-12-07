@@ -38,6 +38,8 @@ COPY css web/modules/custom/tmgmt_supertext_v2/css
 COPY icons web/modules/custom/tmgmt_supertext_v2/icons
 COPY translations web/modules/custom/tmgmt_supertext_v2/translations
 
+# Demo only: sign in with the DEMO_* e-mail addresses as well as the user names.
+COPY demo/docker/supertext_demo web/modules/custom/supertext_demo
 COPY demo/docker/settings.php web/sites/default/settings.php
 COPY demo/docker/setup.php /opt/drupal/demo/setup.php
 COPY demo/docker/apache.conf /etc/apache2/sites-available/000-default.conf

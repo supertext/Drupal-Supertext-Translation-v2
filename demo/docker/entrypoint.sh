@@ -60,7 +60,7 @@ if [ "$(drush php:eval 'echo \Drupal\node\Entity\NodeType::load("page") ? "yes" 
     done
 fi
 
-drush pm:install -y language content_translation locale tmgmt tmgmt_content tmgmt_supertext_v2
+drush pm:install -y language content_translation locale tmgmt tmgmt_content tmgmt_supertext_v2 supertext_demo
 # Interface translations only from local files (the module's own); no downloads on every start.
 drush config:set -y locale.settings translation.use_source local > /dev/null
 drush php:script /opt/drupal/demo/setup.php

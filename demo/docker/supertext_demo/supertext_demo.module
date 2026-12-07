@@ -1,0 +1,33 @@
+<?php
+
+/**
+ * @file
+ * Demo only: the log-in form also accepts the e-mail address.
+ *
+ * Every Supertext demo signs in with DEMO_ADMIN_EMAIL / DEMO_EDITOR_EMAIL; Drupal core only takes
+ * the user name. An address that belongs to an account is replaced by that account's user name
+ * before Drupal checks the password (flood control and blocked accounts work as usual).
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function supertext_demo_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  array_unshift($form['#validate'], 'supertext_demo_login_by_mail');
+}
+
+/**
+ * Validation handler: maps an e-mail address to the account's user name.
+ */
+function supertext_demo_login_by_mail(array &$form, FormStateInterface $form_state): void {
+  $name = trim((string) $form_state->getValue('name'));
+  if (!str_contains($name, '@')) {
+    return;
+  }
+  $accounts = \Drupal::entityTypeManager()->getStorage('user')->loadByProperties(['mail' => $name]);
+  if ($account = reset($accounts)) {
+    $form_state->setValue('name', $account->getAccountName());
+  }
+}

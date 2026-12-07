@@ -1,0 +1,5 @@
+name: 'Supertext demo'
+type: module
+description: 'Demo only: sign in with the e-mail address of the DEMO_* accounts as well as the user name.'
+package: Supertext
+core_version_requirement: ^10.3 || ^11

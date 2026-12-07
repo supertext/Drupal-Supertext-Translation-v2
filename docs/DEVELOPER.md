@@ -67,7 +67,7 @@ On every start `demo/docker/entrypoint.sh`:
 
 1. Waits for MySQL and creates the database (`DRUPAL_DB_NAME`) if it's missing.
 2. Installs Drupal once (standard profile; the installer's account `supertext` gets a random password and is blocked), then the page and article content types and the content editor role from core recipes.
-3. Installs language, content translation, locale, TMGMT, `tmgmt_content` and the module; interface translations from local files only (`locale.settings` `translation.use_source: local`), the module's German, French and Italian imported.
+3. Installs language, content translation, locale, TMGMT, `tmgmt_content`, the module and the demo-only `supertext_demo` (`demo/docker/supertext_demo`: the log-in form also takes the e-mail address, like the other Supertext demos; Drupal core only takes the user name); interface translations from local files only (`locale.settings` `translation.use_source: local`), the module's German, French and Italian imported.
 4. Runs `demo/docker/setup.php`: languages de, fr, it; translatable pages and articles; the editor role (TMGMT permissions; **no** *Order Verification and Optimisation*, which stays with the administrator because those orders are paid); the accounts; the provider `supertext_v2` (mapping en → en-US, de → de-CH, fr → fr-CH, it → it-CH, its API key left empty: the module reads `SUPERTEXT_API_KEY`); five sample pages and articles once.
 5. Passes the `SUPERTEXT_*` variables to Apache (the callbacks run there) and starts it.
 
@@ -76,8 +76,8 @@ On every start `demo/docker/entrypoint.sh`:
 | `DATABASE_URL` (or `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`) | yes | MySQL server, `mysql://user:pass@host:port/db` |
 | `DRUPAL_DB_NAME` | no | Database name (default: the path of `DATABASE_URL`); created if missing |
 | `DRUPAL_HASH_SALT` | recommended | Long random value: keeps sessions and the encrypted webhook secret valid across redeploys (without it, derived from `DATABASE_URL`) |
-| `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | recommended | Administrator, user name `admin` |
-| `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | recommended | Content editor (TMGMT jobs, AI translation), user name `editor` |
+| `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | recommended | Administrator, user name `admin`; sign in with the e-mail address or the user name |
+| `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | recommended | Content editor (TMGMT jobs, AI translation), user name `editor`; sign in with the e-mail address or the user name |
 | `SUPERTEXT_API_KEY` | yes, to translate | Workspace key (`st_live_…`) for API v2 |
 | `SUPERTEXT_ENVIRONMENT` | no | The provider's *Supertext API*: `live`, `staging` or `testing`, set on every start (the key must belong to it). On Railway `staging` with the staging key, like the Craft demo |
 | `SUPERTEXT_CALLBACK_URL` | no | Public address for callbacks; default `https://$RAILWAY_PUBLIC_DOMAIN` |
