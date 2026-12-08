@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * The public ping endpoint of Supertext Plugin Health (`GET /supertext-translation/ping?challenge=…`):
+ * The public ping endpoint of Supertext Plugin Health (`GET /tmgmt-supertext/ping?challenge=…`):
  * proves the installation is reachable; 404 while version reports are off.
  */
 final class PingController implements ContainerInjectionInterface {

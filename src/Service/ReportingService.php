@@ -40,7 +40,7 @@ final class ReportingService implements DestructableInterface {
     try {
       $base = $this->settings->callbackBase();
       $siteUrl = $base !== '' ? $base : rtrim(Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString(), '/');
-      $callbackUrl = $base !== '' ? $base . '/supertext-translation/ping' : Url::fromRoute('tmgmt_supertext_v2.ping', [], ['absolute' => TRUE])->toString();
+      $callbackUrl = $base !== '' ? $base . '/tmgmt-supertext/ping' : Url::fromRoute('tmgmt_supertext_v2.ping', [], ['absolute' => TRUE])->toString();
       if (str_starts_with($siteUrl, 'http://default')) {
         // Drush without --uri: no real address.
         $siteUrl = NULL;

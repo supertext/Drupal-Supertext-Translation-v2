@@ -4,6 +4,7 @@ All notable changes to this module. Versions follow [Semantic Versioning](https:
 
 ## Unreleased
 
+- Fixed: with a public address set (`SUPERTEXT_CALLBACK_URL`, as in the Railway demo), the version report gave Supertext Plugin Health the wrong ping address (`/supertext-translation/ping` instead of `/tmgmt-supertext/ping`), so the Commando Center's ping got a 404.
 - The key on the server is read from `SUPERTEXT_API_KEY_V2` (the older `SUPERTEXT_API_KEY` still works), and from `SUPERTEXT_API_KEY_V2_STAGING` / `SUPERTEXT_API_KEY_V2_TESTING` for a provider on the staging or testing API, so the variable names say which key it is. The demo uses them too.
 - First version: Supertext as a provider for Drupal's Translation Management Tool (TMGMT), on the Supertext API v2 only.
 - Three services at checkout: AI translation, Verification and Optimisation (with a briefing) by a Supertext linguist; price, words and expected delivery shown before ordering, with a required order confirmation. Form of address per job.
