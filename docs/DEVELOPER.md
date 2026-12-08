@@ -35,7 +35,7 @@ Jobs::check(id): remote mapping → status → download → TranslationDocument:
 | `src/SupertextTranslatorUi.php` | Provider settings (API key, Supertext API; key check on save, then report and webhook registration on shutdown), checkout settings with price (AJAX), the job page's Supertext table and *Fetch translation* |
 | `src/Service/Jobs.php` | Submit, quote, `check()` (status, download, import), `fetch()`, `abort()` |
 | `src/Service/WebhookManager.php`, `src/Controller/WebhookController.php`, `src/Service/DeferredChecks.php` | Callback registration (State `tmgmt_supertext_v2.webhooks`, per key tag), verification, checks after the response |
-| `src/Service/Settings.php`, `src/Service/ClientFactory.php` | Per-provider key and API address, module config (`tmgmt_supertext_v2.settings`: `callback_url`, `version_reports`), the SDK client over Drupal's HTTP client |
+| `src/Service/Settings.php`, `src/Service/ClientFactory.php` | Per-provider key and API address (without a saved key: `SUPERTEXT_API_KEY_V2`, else `SUPERTEXT_API_KEY`, on the live API; `SUPERTEXT_API_KEY_V2_STAGING` / `_TESTING` on staging / testing; `KEY_VARIABLES`), module config (`tmgmt_supertext_v2.settings`: `callback_url`, `version_reports`), the SDK client over Drupal's HTTP client |
 | `src/Service/ReportingService.php`, `src/Controller/PingController.php`, `src/Form/SettingsForm.php` | Supertext Plugin Health (version reports, key check, ping, *Send configuration to Supertext*) and the settings page *Translation → Settings → Supertext* |
 | `src/Service/Messages.php` | API, file and key-check errors in the user's language |
 | `src/Api/` | No Drupal classes, unit-tested on their own: `TranslationDocument` (file, reference, import), `Languages` (codes), `WebhookSecret` (encryption, key tag, public address), `Quotes`, `Reporting`, `Transport`/`ReportTransport` |
@@ -68,7 +68,7 @@ On every start `demo/docker/entrypoint.sh`:
 1. Waits for MySQL and creates the database (`DRUPAL_DB_NAME`) if it's missing.
 2. Installs Drupal once (standard profile; the installer's account `supertext` gets a random password and is blocked), then the page and article content types and the content editor role from core recipes.
 3. Installs language, content translation, locale, TMGMT, `tmgmt_content`, the module and the demo-only `supertext_demo` (`demo/docker/supertext_demo`: the log-in form also takes the e-mail address, like the other Supertext demos; Drupal core only takes the user name); interface translations from local files only (`locale.settings` `translation.use_source: local`), the module's German, French and Italian imported.
-4. Runs `demo/docker/setup.php`: languages de, fr, it; translatable pages and articles; the editor role (TMGMT permissions; **no** *Order Verification and Optimisation*, which stays with the administrator because those orders are paid); the accounts; the provider `supertext_v2` (mapping en → en-US, de → de-CH, fr → fr-CH, it → it-CH, its API key left empty: the module reads `SUPERTEXT_API_KEY`); five sample pages and articles once.
+4. Runs `demo/docker/setup.php`: languages de, fr, it; translatable pages and articles; the editor role (TMGMT permissions; **no** *Order Verification and Optimisation*, which stays with the administrator because those orders are paid); the accounts; the provider `supertext_v2` (mapping en → en-US, de → de-CH, fr → fr-CH, it → it-CH, its API key left empty: the module reads `SUPERTEXT_API_KEY_V2`, or `SUPERTEXT_API_KEY_V2_STAGING` on the staging API); five sample pages and articles once.
 5. Passes the `SUPERTEXT_*` variables to Apache (the callbacks run there) and starts it.
 
 | Variable | Required | |
@@ -78,11 +78,12 @@ On every start `demo/docker/entrypoint.sh`:
 | `DRUPAL_HASH_SALT` | recommended | Long random value: keeps sessions and the encrypted webhook secret valid across redeploys (without it, derived from `DATABASE_URL`) |
 | `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | recommended | Administrator, user name `admin`; sign in with the e-mail address or the user name |
 | `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | recommended | Content editor (TMGMT jobs, AI translation), user name `editor`; sign in with the e-mail address or the user name |
-| `SUPERTEXT_API_KEY` | yes, to translate | Workspace key (`st_live_…`) for API v2 |
-| `SUPERTEXT_ENVIRONMENT` | no | The provider's *Supertext API*: `live`, `staging` or `testing`, set on every start (the key must belong to it). On Railway `staging` with the staging key, like the Craft demo |
+| `SUPERTEXT_API_KEY_V2` | yes, to translate on the live API | Workspace key (`st_live_…`) for API v2 |
+| `SUPERTEXT_API_KEY_V2_STAGING` | yes, to translate on the staging API | Staging key; used while `SUPERTEXT_ENVIRONMENT=staging` |
+| `SUPERTEXT_ENVIRONMENT` | no | The provider's *Supertext API*: `live`, `staging` or `testing`, set on every start (the key must belong to it). On Railway `staging`, so the key comes from `SUPERTEXT_API_KEY_V2_STAGING`, like the Craft demo |
 | `SUPERTEXT_CALLBACK_URL` | no | Public address for callbacks; default `https://$RAILWAY_PUBLIC_DOMAIN` |
 
-Accounts are created once and **never changed afterwards** (no password resets from variables, no duplicates on restart); a password Drupal rejects skips that account with a warning; the log names the variable, never the password. There is no first-run admin screen: the installer runs unattended. Values live only in Railway's variables (on Railway the `DEMO_*` values and the key are references to the Craft demo's, e.g. `${{CraftCMS.DEMO_ADMIN_EMAIL}}` and `${{CraftCMS.SUPERTEXT_API_KEY_V2_STAGING}}`). Template: `demo/.env.example`.
+Accounts are created once and **never changed afterwards** (no password resets from variables, no duplicates on restart); a password Drupal rejects skips that account with a warning; the log names the variable, never the password. There is no first-run admin screen: the installer runs unattended. Values live only in Railway's variables (on Railway the `DEMO_*` values and the key are references to the Craft demo's, e.g. `${{CraftCMS.DEMO_ADMIN_EMAIL}}`, `SUPERTEXT_API_KEY_V2=${{CraftCMS.SUPERTEXT_API_KEY_V2}}` and `SUPERTEXT_API_KEY_V2_STAGING=${{CraftCMS.SUPERTEXT_API_KEY_V2_STAGING}}`; switching the demo between the APIs is `SUPERTEXT_ENVIRONMENT=live` or `staging`). Template: `demo/.env.example`.
 
 Locally (with a MySQL container on a Docker network `demo`):
 
@@ -136,7 +137,7 @@ They live under `src/` (not `lib/` as in the other Supertext plugins) because Dr
 scripts/ci-site.sh                              # Drupal 11 + TMGMT + this module (path repository) in ../drupal-site, SQLite
 node tests/stand-in/stand-in.mjs &              # Supertext API v2 stand-in on http://127.0.0.1:8766/v1/
 cd ../drupal-site
-export SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/ SUPERTEXT_API_KEY=st_live_stand_in \
+export SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/ SUPERTEXT_API_KEY_V2=st_live_stand_in \
        SUPERTEXT_ALLOW_PRIVATE_CALLBACK=1 SUPERTEXT_CALLBACK_URL=http://127.0.0.1:8888 SUPERTEXT_VERSION_REPORTS=0
 php -S 127.0.0.1:8888 -t "$PWD/web" "$PWD/web/.ht.router.php" &
 vendor/bin/drush uli --uri=http://127.0.0.1:8888
@@ -147,7 +148,7 @@ The stand-in (`tests/stand-in/stand-in.mjs`, Node 22, no dependencies) answers `
 ## Tests
 
 - **Unit** (`tests/src/Unit`, no Drupal needed): PHPUnit 11 from anywhere, e.g. `composer require --working-dir=/tmp/tools phpunit/phpunit:^11.5`, then `PHPUNIT_AUTOLOAD=/tmp/tools/vendor/autoload.php php /tmp/tools/vendor/bin/phpunit` (`tests/bootstrap.php` autoloads the module's classes itself). PHPUnit isn't a dev requirement of the module: Drupal core's own PHPUnit constraints clash with it. The translation file round trip and markup check, language codes, webhook secret and signature, Plugin Health (one `extensions` report with the languages, nothing while reports are off, the key check against `account`), prices, and the interface translations (`TranslationsTest`: every string of the code in de/fr/it, the same placeholders and links in every language).
-- **End to end** (`tests/e2e`): `setup.php` prepares a site (languages, Article, a sample node, the provider with the mapping en → en-US, de → de-CH, fr → fr-CH and the key from `SUPERTEXT_API_KEY`); `flow.php -- <service> <target> [seconds]` creates a job for node 1, submits it, waits for the translation (the webhook, or `WAIT_MODE=fetch`), checks that it arrived with the link intact, accepts it and checks the node's translation.
+- **End to end** (`tests/e2e`): `setup.php` prepares a site (languages, Article, a sample node, the provider with the mapping en → en-US, de → de-CH, fr → fr-CH and the key from `SUPERTEXT_API_KEY_V2`); `flow.php -- <service> <target> [seconds]` creates a job for node 1, submits it, waits for the translation (the webhook, or `WAIT_MODE=fetch`), checks that it arrived with the link intact, accepts it and checks the node's translation.
 
 ## Docs screenshots
 

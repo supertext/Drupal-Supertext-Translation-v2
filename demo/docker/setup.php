@@ -96,7 +96,7 @@ $account('admin', 'DEMO_ADMIN', 'administrator');
 $account('editor', 'DEMO_EDITOR', $role_id);
 
 // The Supertext provider (TMGMT creates it when the module is installed). Its API key stays empty:
-// the module uses SUPERTEXT_API_KEY from the server, so no key is stored in the database.
+// the module uses SUPERTEXT_API_KEY_V2 from the server, so no key is stored in the database.
 $translator = Translator::load('supertext_v2') ?: Translator::create([
   'name' => 'supertext_v2',
   'label' => 'Supertext',

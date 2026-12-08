@@ -43,7 +43,7 @@ Go to **Translation → Providers → Supertext → Edit**.
 
 | Setting | What it does |
 | --- | --- |
-| **API key** | Your Supertext workspace key. It is checked when you save; a key Supertext rejects is not saved. The field stays empty after saving (a saved key is kept until you enter a new one). Instead of saving it in Drupal you can set `SUPERTEXT_API_KEY` in the server's environment: providers without a key use it. |
+| **API key** | Your Supertext workspace key. It is checked when you save; a key Supertext rejects is not saved. The field stays empty after saving (a saved key is kept until you enter a new one). Instead of saving it in Drupal you can set `SUPERTEXT_API_KEY_V2` in the server's environment (`SUPERTEXT_API_KEY_V2_STAGING` for a provider on the staging API): providers without a key use it. |
 | **Supertext API** | *Live* unless Supertext asked you to use *Staging* or *Testing*. |
 | **Auto accept finished translations** | TMGMT's own option: on, Supertext's translations are saved into the content at once; off (default), they wait in the job for review. |
 | **Remote languages mappings** | Which Supertext language each Drupal language is translated into (and from), see below. |
@@ -100,7 +100,8 @@ The page also shows the module's version and the bundled Supertext SDK's version
 
 | Variable | |
 | --- | --- |
-| `SUPERTEXT_API_KEY` | API key for Supertext providers that have none saved. |
+| `SUPERTEXT_API_KEY_V2` | API key (API v2) for Supertext providers on the live API that have none saved. The older name `SUPERTEXT_API_KEY` still works. |
+| `SUPERTEXT_API_KEY_V2_STAGING`, `SUPERTEXT_API_KEY_V2_TESTING` | The same for providers whose *Supertext API* is *Staging* or *Testing* (a live key doesn't work there). |
 | `SUPERTEXT_CALLBACK_URL` | Public address of the site for callbacks (overrides the setting). |
 | `SUPERTEXT_VERSION_REPORTS` | `0`/`false`/`off`/`no` or `1`/`true`/`on`/`yes`: overrides *Send version information*. |
 | `SUPERTEXT_API_URL` | Another API address (tests with the stand-in only). |
@@ -114,7 +115,7 @@ Variables must be visible to the web server's PHP (the callback runs there), not
 | What you see | What to do |
 | --- | --- |
 | *Supertext rejected the API key* when saving the provider | Copy the whole key again from supertext.com → Integrations → API (it starts with `st_live_`), or generate a new one. |
-| *Supertext has no Supertext API key yet* at checkout | Enter the key in the provider's settings, or set `SUPERTEXT_API_KEY` on the server. |
+| *Supertext has no Supertext API key yet* at checkout | Enter the key in the provider's settings, or set `SUPERTEXT_API_KEY_V2` on the server (`SUPERTEXT_API_KEY_V2_STAGING` for a provider on the staging API). |
 | *The language … has no Supertext language yet* | Choose a Supertext language for it under the provider's *Remote languages mappings*. |
 | *Supertext refused the request* | Usually the form of address: not every language has a formal and informal form. Choose *Default* at checkout. |
 | *Your Supertext credit is used up* | Top up your Supertext workspace. |

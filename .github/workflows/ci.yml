@@ -78,7 +78,7 @@ jobs:
       - name: AI translation, Verification and Optimisation through Supertext's callbacks
         env:
           SUPERTEXT_API_URL: http://127.0.0.1:8766/v1/
-          SUPERTEXT_API_KEY: st_live_stand_in
+          SUPERTEXT_API_KEY_V2: st_live_stand_in
           SUPERTEXT_ALLOW_PRIVATE_CALLBACK: '1'
           SUPERTEXT_CALLBACK_URL: http://127.0.0.1:8888
           SUPERTEXT_VERSION_REPORTS: '0'

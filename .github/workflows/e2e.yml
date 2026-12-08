@@ -61,9 +61,9 @@ jobs:
       - name: AI translation with the live API
         id: live
         env:
-          SUPERTEXT_API_KEY: ${{ secrets.SUPERTEXT_API_KEY_V2 }}
+          SUPERTEXT_API_KEY_V2: ${{ secrets.SUPERTEXT_API_KEY_V2 }}
         run: |
-          if [ -z "$SUPERTEXT_API_KEY" ]; then
+          if [ -z "$SUPERTEXT_API_KEY_V2" ]; then
             echo "::warning::Secret SUPERTEXT_API_KEY_V2 is not set: the live run is skipped."
             exit 0
           fi
@@ -76,10 +76,10 @@ jobs:
           LIVE_KEY: ${{ secrets.SUPERTEXT_API_KEY_V2 }}
         run: |
           if [ -n "$LIVE_KEY" ]; then
-            export SUPERTEXT_API_KEY="$LIVE_KEY"
+            export SUPERTEXT_API_KEY_V2="$LIVE_KEY"
           else
             echo "::warning::Secret SUPERTEXT_API_KEY_V2 is not set: screenshots show the stand-in's translations."
-            export SUPERTEXT_API_KEY=st_live_stand_in SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/
+            export SUPERTEXT_API_KEY_V2=st_live_stand_in SUPERTEXT_API_URL=http://127.0.0.1:8766/v1/
           fi
           cd "$RUNNER_TEMP/site"
           # shellcheck disable=SC2016 # PHP code, not shell variables

@@ -37,7 +37,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
       '#type' => 'password',
       '#title' => t('API key'),
       '#description' => t('The key of your Supertext workspace (it starts with <code>st_live_</code>). No Supertext account yet? <a href=":signup" target="_blank" rel="noopener">Create one at supertext.com</a>. Generate your API key at <a href=":apikey" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role).', $links)
-        . ($hasKey ? ' ' . t('A key is saved; leave the field empty to keep it.') : (Settings::keyFromEnvironment($translator) ? ' ' . t('The key is set on the server (SUPERTEXT_API_KEY).') : '')),
+        . ($hasKey ? ' ' . t('A key is saved; leave the field empty to keep it.') : (Settings::keyFromEnvironment($translator) ? ' ' . t('The key is set on the server (@variable).', ['@variable' => Settings::environmentKey(Settings::environment($translator))[0]]) : '')),
       '#attributes' => ['autocomplete' => 'off'],
     ];
     $form['environment'] = [
@@ -68,14 +68,16 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
       $key = Settings::cleanKey((string) $translator->getSetting('api_key'));
     }
     $form_state->setValue(['settings', 'api_key'], $key);
-    if ($key === '' && !Settings::keyFromEnvironment($translator)) {
+    // The Supertext API chosen in the form decides which server variable holds the key.
+    $environment = isset(Settings::BASE_URLS[(string) ($settings['environment'] ?? '')]) ? (string) $settings['environment'] : 'live';
+    if ($key === '' && Settings::environmentKey($environment)[1] === '') {
       return;
     }
     $baseUrl = Settings::BASE_URLS[(string) ($settings['environment'] ?? 'live')] ?? Settings::BASE_URLS['live'];
     if (($override = trim((string) getenv('SUPERTEXT_API_URL'))) !== '') {
       $baseUrl = $override;
     }
-    $check = \Drupal::service('tmgmt_supertext_v2.client_factory')->forKey($key !== '' ? $key : Settings::cleanKey((string) getenv('SUPERTEXT_API_KEY')), $baseUrl)->checkApiKey();
+    $check = \Drupal::service('tmgmt_supertext_v2.client_factory')->forKey($key !== '' ? $key : Settings::environmentKey($environment)[1], $baseUrl)->checkApiKey();
     $message = \Drupal::service('tmgmt_supertext_v2.messages')->keyCheck(new KeyCheck($check->status, $check->checkedAt, $check->httpStatus, $check->errorCode, $check->fingerprint));
     if ($check->status === KeyCheck::INVALID || $check->status === KeyCheck::MISSING) {
       $form_state->setErrorByName('settings][api_key', $message);

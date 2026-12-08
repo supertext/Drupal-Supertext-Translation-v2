@@ -16,8 +16,8 @@ msgstr "La clé de votre espace de travail Supertext (elle commence par <code>st
 msgid "A key is saved; leave the field empty to keep it."
 msgstr "Une clé est enregistrée ; laissez le champ vide pour la conserver."
 
-msgid "The key is set on the server (SUPERTEXT_API_KEY)."
-msgstr "La clé est définie sur le serveur (SUPERTEXT_API_KEY)."
+msgid "The key is set on the server (@variable)."
+msgstr "La clé est définie sur le serveur (@variable)."
 
 msgid "Supertext API"
 msgstr "API Supertext"

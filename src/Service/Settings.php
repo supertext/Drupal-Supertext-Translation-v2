@@ -13,7 +13,8 @@ use Drupal\tmgmt\TranslatorInterface;
  * Settings of the Supertext providers (each TMGMT provider has its own API key and Supertext API)
  * and the module's own (config `tmgmt_supertext_v2.settings`: callback address, version reports).
  *
- * The server's environment overrides: SUPERTEXT_API_KEY when a provider has no key, SUPERTEXT_API_URL
+ * The server's environment overrides: the key variables (KEY_VARIABLES, by the provider's Supertext API)
+ * when a provider has no key, SUPERTEXT_API_URL
  * (stand-ins), SUPERTEXT_CALLBACK_URL.
  */
 final class Settings {
@@ -38,10 +39,42 @@ final class Settings {
     private readonly EntityTypeManagerInterface $entityTypeManager,
   ) {}
 
-  /** The provider's workspace key (`st_live_…`), else SUPERTEXT_API_KEY on the server. */
+  /**
+   * Server variables that can hold the key, in order, by the provider's Supertext API. The names say
+   * which API the key is for, as in the other plugins' demos (SUPERTEXT_API_KEY_V2,
+   * SUPERTEXT_API_KEY_V2_STAGING); SUPERTEXT_API_KEY still works for the live API.
+   */
+  public const KEY_VARIABLES = [
+    'live' => ['SUPERTEXT_API_KEY_V2', 'SUPERTEXT_API_KEY'],
+    'staging' => ['SUPERTEXT_API_KEY_V2_STAGING'],
+    'testing' => ['SUPERTEXT_API_KEY_V2_TESTING'],
+  ];
+
+  /** The provider's workspace key (`st_live_…`), else the server's for its Supertext API (see KEY_VARIABLES). */
   public static function apiKey(TranslatorInterface $translator): string {
     $key = self::cleanKey((string) $translator->getSetting('api_key'));
-    return $key !== '' ? $key : self::cleanKey((string) getenv('SUPERTEXT_API_KEY'));
+    return $key !== '' ? $key : self::environmentKey(self::environment($translator))[1];
+  }
+
+  /** The provider's Supertext API: live, staging or testing. */
+  public static function environment(?TranslatorInterface $translator): string {
+    $environment = (string) $translator?->getSetting('environment');
+    return isset(self::BASE_URLS[$environment]) ? $environment : 'live';
+  }
+
+  /**
+   * The key from the server's environment for a Supertext API, and the variable it came from.
+   *
+   * @return array{0: ?string, 1: string} [variable name or NULL, key or '']
+   */
+  public static function environmentKey(string $environment = 'live'): array {
+    foreach (self::KEY_VARIABLES[$environment] ?? self::KEY_VARIABLES['live'] as $name) {
+      $key = self::cleanKey((string) getenv($name));
+      if ($key !== '') {
+        return [$name, $key];
+      }
+    }
+    return [NULL, ''];
   }
 
   /** A pasted key without a `Bearer ` prefix or spaces. */
@@ -50,7 +83,7 @@ final class Settings {
   }
 
   public static function keyFromEnvironment(TranslatorInterface $translator): bool {
-    return self::cleanKey((string) $translator->getSetting('api_key')) === '' && self::cleanKey((string) getenv('SUPERTEXT_API_KEY')) !== '';
+    return self::cleanKey((string) $translator->getSetting('api_key')) === '' && self::environmentKey(self::environment($translator))[1] !== '';
   }
 
   public static function baseUrl(?TranslatorInterface $translator): string {

@@ -15,7 +15,11 @@ fi
 if [ "${#DRUPAL_HASH_SALT}" -lt 32 ] || case "$DRUPAL_HASH_SALT" in *'${{'*) true;; *) false;; esac; then
     echo "Warning: DRUPAL_HASH_SALT is missing, shorter than 32 characters or an unresolved template; set a long random value."
 fi
-[ -n "$SUPERTEXT_API_KEY" ] || echo "Warning: SUPERTEXT_API_KEY is not set; enter the key in the Supertext provider."
+case "${SUPERTEXT_ENVIRONMENT:-live}" in
+    staging) [ -n "$SUPERTEXT_API_KEY_V2_STAGING" ] || echo "Warning: SUPERTEXT_API_KEY_V2_STAGING is not set (SUPERTEXT_ENVIRONMENT=staging); enter the key in the Supertext provider." ;;
+    testing) [ -n "$SUPERTEXT_API_KEY_V2_TESTING" ] || echo "Warning: SUPERTEXT_API_KEY_V2_TESTING is not set (SUPERTEXT_ENVIRONMENT=testing); enter the key in the Supertext provider." ;;
+    *) [ -n "$SUPERTEXT_API_KEY_V2" ] || [ -n "$SUPERTEXT_API_KEY" ] || echo "Warning: SUPERTEXT_API_KEY_V2 is not set; enter the key in the Supertext provider." ;;
+esac
 # The public address for Supertext's callbacks (Railway's domain, https).
 if [ -z "$SUPERTEXT_CALLBACK_URL" ] && [ -n "$RAILWAY_PUBLIC_DOMAIN" ]; then
     export SUPERTEXT_CALLBACK_URL="https://$RAILWAY_PUBLIC_DOMAIN"
@@ -24,7 +28,7 @@ fi
 # Apache and PHP (the callbacks run there) need the variables: PassEnv for those the module reads.
 {
     echo "export PORT=${PORT:-8080}"
-    for v in SUPERTEXT_API_KEY SUPERTEXT_CALLBACK_URL SUPERTEXT_API_URL SUPERTEXT_VERSION_REPORTS SUPERTEXT_REPORT_URL SUPERTEXT_ALLOW_PRIVATE_CALLBACK; do
+    for v in SUPERTEXT_API_KEY_V2 SUPERTEXT_API_KEY_V2_STAGING SUPERTEXT_API_KEY_V2_TESTING SUPERTEXT_API_KEY SUPERTEXT_CALLBACK_URL SUPERTEXT_API_URL SUPERTEXT_VERSION_REPORTS SUPERTEXT_REPORT_URL SUPERTEXT_ALLOW_PRIVATE_CALLBACK; do
         eval "val=\${$v:-}"
         [ -n "$val" ] && printf 'export %s=%s\n' "$v" "$(printf '%s' "$val" | sed "s/'/'\\\\''/g; s/^/'/; s/\$/'/")"
     done

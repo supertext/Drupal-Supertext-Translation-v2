@@ -4,7 +4,7 @@
  * @file
  * Prepares a fresh Drupal site for the module's end-to-end run (drush php:script):
  * languages en/de/fr, a translatable Article with a body, one sample node and a Supertext provider
- * whose key comes from SUPERTEXT_API_KEY (empty in the settings, so the key never lands in config).
+ * whose key comes from SUPERTEXT_API_KEY_V2 (empty in the settings, so the key never lands in config).
  */
 
 declare(strict_types=1);
