@@ -1,5 +1,7 @@
 # Supertext for Drupal (TMGMT)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17927/badge)](https://www.bestpractices.dev/projects/17927)
+
 A translation provider for Drupal's [Translation Management Tool (TMGMT)](https://www.drupal.org/project/tmgmt) on the Supertext API v2. Editors send content to Supertext from TMGMT's sources, cart or job page and choose one of three services:
 
 - **AI translation**: Supertext's AI translates the texts, ready in minutes.
@@ -93,6 +95,10 @@ Supertext offers AI and professional translation plugins for these systems:
 | Adobe Illustrator | [Adobe-Illustrator-Translation](https://github.com/Supertext/Adobe-Illustrator-Translation) | Illustrator scripts (ExtendScript). | Exports all text to XLIFF 1.2 for any CAT tool and imports the translations with formatting intact |
 | CorelDRAW | [CorelDRAW-Supertext-Translation](https://github.com/Supertext/CorelDRAW-Supertext-Translation) | CorelDRAW VBA macro. | Exports all text to XLIFF 1.2 for any CAT tool and imports the translations with formatting intact |
 <!-- supertext-plugins:end -->
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
