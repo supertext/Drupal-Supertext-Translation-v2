@@ -132,8 +132,8 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
 
     $options = ['ai' => t('AI translation')];
     if ($mayOrder) {
-      $options['verification'] = t('Verification');
-      $options['optimisation'] = t('Optimisation');
+      $options['verification'] = t('Expert review');
+      $options['optimisation'] = t('Expert review with briefing');
     }
     $form['service'] = [
       '#type' => 'radios',
@@ -147,18 +147,18 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     ];
     $form['service']['ai']['#description'] = t('Supertext’s AI translates the texts. Ready in a few minutes.');
     if ($mayOrder) {
-      $form['service']['verification']['#description'] = t('A Supertext linguist checks the AI translation and corrects errors.');
-      $form['service']['optimisation']['#description'] = t('A Supertext linguist improves the AI translation following your briefing (tone, audience, terms).');
+      $form['service']['verification']['#description'] = t('A Supertext expert checks and corrects your translation (Verification).');
+      $form['service']['optimisation']['#description'] = t('A Supertext expert checks and corrects your translation and improves it following your briefing: tone, audience, terms (Optimisation).');
     }
     if ($service === 'optimisation') {
       $form['briefing'] = [
         '#type' => 'textarea',
-        '#title' => t('Briefing for the linguist'),
+        '#title' => t('Briefing for the expert'),
         '#default_value' => (string) ($settings['briefing'] ?? $job->getSetting('briefing')),
         '#rows' => 4,
         '#maxlength' => 5000,
         '#required' => TRUE,
-        '#description' => t('What should the linguist pay attention to? For example the audience, the tone, terms to use or avoid.'),
+        '#description' => t('What should the expert pay attention to? For example the audience, the tone, terms to use or avoid.'),
       ];
     }
 
@@ -249,7 +249,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     $form = [];
     $formatter = \Drupal::service('date.formatter');
     $rows = [];
-    $services = ['ai' => t('AI translation'), 'verification' => t('Verification'), 'optimisation' => t('Optimisation')];
+    $services = ['ai' => t('AI translation'), 'verification' => t('Expert review'), 'optimisation' => t('Expert review with briefing')];
     $open = FALSE;
     foreach ($job->getRemoteMappings() as $mapping) {
       $service = (string) $mapping->getRemoteIdentifier2();

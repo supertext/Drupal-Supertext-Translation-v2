@@ -25,7 +25,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[TranslatorPlugin(
   id: 'supertext_v2',
   label: new TranslatableMarkup('Supertext'),
-  description: new TranslatableMarkup('AI translation by Supertext, optionally checked (Verification) or improved (Optimisation) by a Supertext linguist.'),
+  description: new TranslatableMarkup('AI translation by Supertext, optionally with an expert review: a Supertext expert checks and corrects the translation, with a briefing also improves it.'),
   default_settings: [
     'api_key' => '',
     'environment' => 'live',

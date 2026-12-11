@@ -1,6 +1,6 @@
 name: 'Supertext (TMGMT, API v2)'
 type: module
-description: 'Supertext translation provider for the Translation Management Tool: AI translation, Verification and Optimisation by Supertext linguists, results delivered by callback.'
+description: 'Supertext translation provider for the Translation Management Tool: AI translation and expert review by Supertext experts, results delivered by callback.'
 package: Translation Management
 core_version_requirement: ^10.3 || ^11
 php: 8.2

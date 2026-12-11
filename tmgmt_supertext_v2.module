@@ -15,7 +15,7 @@ use Drupal\Core\Url;
  */
 function tmgmt_supertext_v2_help(string $route_name, RouteMatchInterface $route_match): ?string {
   if ($route_name === 'help.page.tmgmt_supertext_v2' || $route_name === 'tmgmt_supertext_v2.settings') {
-    return '<p>' . t('Supertext translates your translation jobs: by AI, or by AI checked (Verification) or improved (Optimisation) by a Supertext linguist. Add a provider with the plugin <em>Supertext</em> under <a href=":providers">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review.', [':providers' => Url::fromRoute('entity.tmgmt_translator.collection')->toString()]) . '</p>';
+    return '<p>' . t('Supertext translates your translation jobs: by AI, or by AI with an expert review, where a Supertext expert checks and corrects the translation. Add a provider with the plugin <em>Supertext</em> under <a href=":providers">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review.', [':providers' => Url::fromRoute('entity.tmgmt_translator.collection')->toString()]) . '</p>';
   }
   return NULL;
 }

@@ -7,14 +7,14 @@
 A translation provider for Drupal's [Translation Management Tool (TMGMT)](https://www.drupal.org/project/tmgmt) on the Supertext API v2. Editors send content to Supertext from TMGMT's sources, cart or job page and choose one of three services:
 
 - **AI translation**: Supertext's AI translates the texts, ready in minutes.
-- **Verification**: a Supertext linguist checks the AI translation and corrects errors.
-- **Optimisation**: a Supertext linguist improves the AI translation following your briefing (tone, audience, terms).
+- **Expert review** (Verification): a Supertext expert checks and corrects your translation.
+- **Expert review with briefing** (Optimisation): a Supertext expert also improves the translation following your briefing (tone, audience, terms).
 
-For Verification and Optimisation the checkout shows the price and the expected delivery before you order. In all three cases **Supertext calls your site back** when the translation is finished; it then appears in the TMGMT job for review (or is accepted at once if you turned that on). Sites Supertext can't reach use *Fetch translation* on the job.
+For an expert review the checkout shows the price and the expected delivery before you order. In all three cases **Supertext calls your site back** when the translation is finished; it then appears in the TMGMT job for review (or is accepted at once if you turned that on). Sites Supertext can't reach use *Fetch translation* on the job.
 
 Whole rich-text fields are sent in one piece, so sentences keep their bold words and links; Supertext only returns the markup of the source. It translates whatever your TMGMT sources offer: content entities (with their Paragraphs, when TMGMT is set to include them), configuration, menus and more.
 
-![The checkout of a TMGMT job with Supertext: service Optimisation, the briefing and the price](docs/images/06-checkout-optimisation.png)
+![The checkout of a TMGMT job with Supertext: service Expert review with briefing, the briefing and the price](docs/images/06-checkout-optimisation.png)
 
 Requires Drupal 10.3 or 11, PHP 8.2+, and TMGMT 1.20+. You need a Supertext account and an API key: No Supertext account yet? Create one at [supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
 

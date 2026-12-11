@@ -73,10 +73,10 @@ await page.waitForLoadState('networkidle');
 
 // Optimisation with briefing and price.
 await newJob('fr');
-await page.getByLabel('Optimisation').check();
+await page.getByLabel('Expert review with briefing').check();
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(500);
-await page.getByLabel('Briefing for the linguist').fill('Warm, friendly tone for families. Keep product names in English.');
+await page.getByLabel('Briefing for the expert').fill('Warm, friendly tone for families. Keep product names in English.');
 await page.getByRole('button', { name: 'Get price' }).click();
 // Wait for the quote itself: before the click the price area already holds "Enter the briefing to get the price.",
 // so waiting for any paragraph there took the screenshot while the request was still running.

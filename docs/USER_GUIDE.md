@@ -7,10 +7,10 @@ For editors: how to translate content with Supertext in Drupal's Translation Man
 | Service | What happens | When it's ready | Price |
 | --- | --- | --- | --- |
 | **AI translation** | Supertext's AI translates the texts. | In a few minutes. | Billed per use from your Supertext workspace. |
-| **Verification** | The AI translation is checked by a Supertext linguist, who corrects errors. | As shown at checkout (usually within a day). | Shown at checkout before you order. |
-| **Optimisation** | The AI translation is improved by a Supertext linguist following your **briefing**: tone, audience, terms to use or avoid. | As shown at checkout. | Shown at checkout before you order. |
+| **Expert review** (Verification) | A Supertext expert checks and corrects your translation. | As shown at checkout (usually within a day). | Shown at checkout before you order. |
+| **Expert review with briefing** (Optimisation) | A Supertext expert also improves the translation following your **briefing**: tone, audience, terms to use or avoid. | As shown at checkout. | Shown at checkout before you order. |
 
-You only see Verification and Optimisation if you have the permission *Order Verification and Optimisation from Supertext*.
+You only see the expert reviews if you have the permission *Order expert reviews from Supertext*.
 
 ## Translate content
 
@@ -20,9 +20,9 @@ You only see Verification and Optimisation if you have the permission *Order Ver
    ![Checkout settings with AI translation selected](images/05-checkout-ai.png)
 
    - **Form of address**: formal or informal, where Supertext offers it for the target language (German, French, Italian and others). *Default* lets Supertext decide.
-3. For **Verification** or **Optimisation**: write the briefing (Optimisation only), click **Get price**, check the price, the number of words and the expected delivery, and tick **I order this from Supertext**:
+3. For **Expert review** or **Expert review with briefing**: write the briefing (with briefing only), click **Get price**, check the price, the number of words and the expected delivery, and tick **I order this from Supertext**:
 
-   ![Checkout settings with Optimisation, a briefing and the price](images/06-checkout-optimisation.png)
+   ![Checkout settings with Expert review with briefing, a briefing and the price](images/06-checkout-optimisation.png)
 
    If you submit several jobs at once (*Submit all … translation jobs with the same settings*), each job is a separate order with its own price.
 4. Click **Submit to provider**.
@@ -63,13 +63,13 @@ Not translated: images and files themselves, URL aliases (Drupal or Pathauto cre
 
 | Message | What it means |
 | --- | --- |
-| *Sent to Supertext for AI translation* / *Ordered Verification* / *Ordered Optimisation from Supertext* | The job is at Supertext; the translation arrives by itself. |
+| *Sent to Supertext for AI translation* / *Ordered an expert review* / *Ordered an expert review with briefing from Supertext* | The job is at Supertext; the translation arrives by itself. |
 | *Supertext can't call this site back …* | Use **Fetch translation** when Supertext has finished. |
 | *The translation was received from Supertext* | Ready for review. |
 | *… texts were left out* | Some texts came back incomplete or with changed formatting; they stay untranslated. Translate them in the review. |
-| *Optimisation needs a briefing for the linguist* | Write a briefing before you get the price or submit. |
-| *Please confirm the order* | Tick *I order this from Supertext* to order Verification or Optimisation. |
+| *Expert review with briefing needs a briefing for the expert* | Write a briefing before you get the price or submit. |
+| *Please confirm the order* | Tick *I order this from Supertext* to order an expert review. |
 | *The language … has no Supertext language yet* | Ask your administrator to map the language in the Supertext provider. |
 | *Supertext rejected the API key* / *Your Supertext credit is used up* | Ask your administrator. |
 | *Supertext could not complete the translation* | Supertext couldn't translate this job; the job is rejected. Resubmit it or contact Supertext. |
-| *A Verification or Optimisation order can't be cancelled here* | Ordered work can only be cancelled by Supertext: contact them. AI translations can be aborted with **Abort job**. |
+| *An expert review can't be cancelled here* | Ordered work can only be cancelled by Supertext: contact them. AI translations can be aborted with **Abort job**. |

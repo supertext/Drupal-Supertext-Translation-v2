@@ -33,7 +33,7 @@ drush updb && drush cr
 
 ## Uninstall
 
-Finish or abort open Supertext jobs first (a Verification or Optimisation order can't be cancelled from Drupal; contact Supertext). Then `drush pmu tmgmt_supertext_v2`. The module removes its settings and its stored callback registration; jobs and translations stay in TMGMT.
+Finish or abort open Supertext jobs first (an expert review can't be cancelled from Drupal; contact Supertext). Then `drush pmu tmgmt_supertext_v2`. The module removes its settings and its stored callback registration; jobs and translations stay in TMGMT.
 
 ## Set up the provider
 
@@ -70,7 +70,7 @@ TMGMT's permissions decide who may create and submit translation jobs and accept
 
 | Permission | |
 | --- | --- |
-| **Order Verification and Optimisation from Supertext** | Without it, only *AI translation* is offered at checkout. Verification and Optimisation are paid orders from your Supertext workspace, so give it only to people who may spend that money. |
+| **Order expert reviews from Supertext** | Without it, only *AI translation* is offered at checkout. Expert reviews (Verification and Optimisation) are paid orders from your Supertext workspace, so give it only to people who may spend that money. |
 
 ## Callbacks
 

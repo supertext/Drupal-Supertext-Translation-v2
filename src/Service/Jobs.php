@@ -102,7 +102,7 @@ final class Jobs {
     $translator = $job->getTranslator();
     try {
       if ($service !== 'ai' && !$this->currentUser->hasPermission(self::PERMISSION_REVIEW)) {
-        $job->rejected('You may not order Verification or Optimisation from Supertext.');
+        $job->rejected('You may not order an expert review from Supertext.');
         return NULL;
       }
       $sourceCode = Languages::source($job->getRemoteSourceLanguage());
@@ -130,7 +130,7 @@ final class Jobs {
       else {
         $briefing = $service === 'optimisation' ? trim((string) $job->getSetting('briefing')) : '';
         if ($service === 'optimisation' && $briefing === '') {
-          $job->rejected('Optimisation needs a briefing for the linguist.');
+          $job->rejected('Expert review with briefing needs a briefing for the expert.');
           return NULL;
         }
         // The quote records the price and the expected delivery with the order.
@@ -147,8 +147,8 @@ final class Jobs {
           'service_label' => $order->serviceLabel,
         ];
         $message = $service === 'verification'
-          ? 'Ordered Verification from Supertext. The translation arrives by itself when the linguist has finished.'
-          : 'Ordered Optimisation from Supertext. The translation arrives by itself when the linguist has finished.';
+          ? 'Ordered an expert review from Supertext. The translation arrives by itself when the expert has finished.'
+          : 'Ordered an expert review with briefing from Supertext. The translation arrives by itself when the expert has finished.';
       }
       $mapping['remote_data']['uid'] = (int) $this->currentUser->id();
       $mappingItem->addRemoteMapping(NULL, $id, $mapping);
@@ -263,7 +263,7 @@ final class Jobs {
   public function abort(JobInterface $job): bool {
     foreach ($job->getRemoteMappings() as $mapping) {
       if ($mapping->getRemoteIdentifier2() !== 'ai' && !$mapping->getRemoteData('written')) {
-        $job->addMessage('A Verification or Optimisation order can’t be cancelled here. Please contact Supertext.', [], 'error');
+        $job->addMessage('An expert review can’t be cancelled here. Please contact Supertext.', [], 'error');
         return FALSE;
       }
     }

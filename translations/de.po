@@ -40,11 +40,11 @@ msgstr "Ordnen Sie Ihre Sprachen unter <em>Zuordnungen der Remote-Sprachen</em> 
 msgid "AI translation"
 msgstr "KI-Übersetzung"
 
-msgid "Verification"
-msgstr "Verification"
+msgid "Expert review"
+msgstr "Expertenprüfung"
 
-msgid "Optimisation"
-msgstr "Optimisation"
+msgid "Expert review with briefing"
+msgstr "Expertenprüfung mit Briefing"
 
 msgid "Supertext service"
 msgstr "Supertext-Dienst"
@@ -52,16 +52,16 @@ msgstr "Supertext-Dienst"
 msgid "Supertext’s AI translates the texts. Ready in a few minutes."
 msgstr "Die KI von Supertext übersetzt die Texte. In wenigen Minuten fertig."
 
-msgid "A Supertext linguist checks the AI translation and corrects errors."
-msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft die KI-Übersetzung und korrigiert Fehler."
+msgid "A Supertext expert checks and corrects your translation (Verification)."
+msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert Ihre Übersetzung (Verification)."
 
-msgid "A Supertext linguist improves the AI translation following your briefing (tone, audience, terms)."
-msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist verbessert die KI-Übersetzung nach Ihrem Briefing (Tonalität, Zielgruppe, Begriffe)."
+msgid "A Supertext expert checks and corrects your translation and improves it following your briefing: tone, audience, terms (Optimisation)."
+msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert Ihre Übersetzung und verbessert sie nach Ihrem Briefing: Tonalität, Zielgruppe, Begriffe (Optimisation)."
 
-msgid "Briefing for the linguist"
+msgid "Briefing for the expert"
 msgstr "Briefing für die Linguistin oder den Linguisten"
 
-msgid "What should the linguist pay attention to? For example the audience, the tone, terms to use or avoid."
+msgid "What should the expert pay attention to? For example the audience, the tone, terms to use or avoid."
 msgstr "Worauf soll geachtet werden? Zum Beispiel Zielgruppe, Tonalität, Begriffe, die verwendet oder vermieden werden sollen."
 
 msgid "Form of address"
@@ -196,8 +196,8 @@ msgstr "Der API-Schlüssel konnte nicht geprüft werden: Supertext hat mit einem
 msgid "The job has no items."
 msgstr "Der Auftrag hat keine Elemente."
 
-msgid "You may not order Verification or Optimisation from Supertext."
-msgstr "Sie dürfen bei Supertext keine Verification oder Optimisation bestellen."
+msgid "You may not order an expert review from Supertext."
+msgstr "Sie dürfen bei Supertext keine Expertenprüfung bestellen."
 
 msgid "Nothing to translate."
 msgstr "Nichts zu übersetzen."
@@ -205,14 +205,14 @@ msgstr "Nichts zu übersetzen."
 msgid "Supertext can’t call this site back at @url (it must be a public https address). Use “Fetch translation” on this job when Supertext has finished."
 msgstr "Supertext kann diese Website unter @url nicht aufrufen (es muss eine öffentliche https-Adresse sein). Verwenden Sie „Übersetzung abrufen“ bei diesem Auftrag, wenn Supertext fertig ist."
 
-msgid "Optimisation needs a briefing for the linguist."
-msgstr "Optimisation braucht ein Briefing für die Linguistin oder den Linguisten."
+msgid "Expert review with briefing needs a briefing for the expert."
+msgstr "Die Expertenprüfung mit Briefing braucht ein Briefing für die Linguistin oder den Linguisten."
 
 msgid "Supertext: @error"
 msgstr "Supertext: @error"
 
-msgid "A Verification or Optimisation order can’t be cancelled here. Please contact Supertext."
-msgstr "Eine Verification- oder Optimisation-Bestellung kann hier nicht storniert werden. Bitte wenden Sie sich an Supertext."
+msgid "An expert review can’t be cancelled here. Please contact Supertext."
+msgstr "Eine Expertenprüfung kann hier nicht storniert werden. Bitte wenden Sie sich an Supertext."
 
 msgid "@count texts were left out (they were missing or their markup was changed)."
 msgstr "@count Texte wurden ausgelassen (sie fehlten oder ihr Markup wurde verändert)."
@@ -226,14 +226,14 @@ msgstr "Supertext konnte die Übersetzung nicht abschliessen: @error"
 msgid "Sent to Supertext for AI translation. The translation arrives by itself when it is ready."
 msgstr "An Supertext zur KI-Übersetzung gesendet. Die Übersetzung trifft von selbst ein, sobald sie fertig ist."
 
-msgid "Ordered Verification from Supertext. The translation arrives by itself when the linguist has finished."
-msgstr "Verification bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
+msgid "Ordered an expert review from Supertext. The translation arrives by itself when the expert has finished."
+msgstr "Expertenprüfung bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
 
 msgid "Supertext"
 msgstr "Supertext"
 
-msgid "AI translation by Supertext, optionally checked (Verification) or improved (Optimisation) by a Supertext linguist."
-msgstr "KI-Übersetzung von Supertext, wahlweise von einer Supertext-Linguistin oder einem Supertext-Linguisten geprüft (Verification) oder verbessert (Optimisation)."
+msgid "AI translation by Supertext, optionally with an expert review: a Supertext expert checks and corrects the translation, with a briefing also improves it."
+msgstr "KI-Übersetzung von Supertext, wahlweise mit Expertenprüfung: Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert die Übersetzung, mit Briefing verbessert sie sie auch."
 
 msgid "@translator has no Supertext API key yet. Please <a href=:configured>enter it</a>."
 msgstr "@translator hat noch keinen Supertext-API-Schlüssel. Bitte <a href=:configured>geben Sie ihn ein</a>."
@@ -316,17 +316,17 @@ msgstr "Die Konfiguration wurde an Supertext gesendet."
 msgid "The configuration couldn’t be sent to Supertext. Please try again later."
 msgstr "Die Konfiguration konnte nicht an Supertext gesendet werden. Bitte versuchen Sie es später nochmals."
 
-msgid "Supertext translates your translation jobs: by AI, or by AI checked (Verification) or improved (Optimisation) by a Supertext linguist. Add a provider with the plugin <em>Supertext</em> under <a href=\":providers\">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review."
-msgstr "Supertext übersetzt Ihre Übersetzungsaufträge: per KI oder per KI mit Prüfung (Verification) oder Verbesserung (Optimisation) durch eine Supertext-Linguistin oder einen Supertext-Linguisten. Fügen Sie unter <a href=\":providers\">Anbieter</a> einen Anbieter mit dem Plugin <em>Supertext</em> hinzu, geben Sie Ihren API-Schlüssel ein und ordnen Sie Ihre Sprachen zu. Supertext ruft diese Website auf, wenn eine Übersetzung fertig ist, und sie erscheint im Auftrag zur Überprüfung."
+msgid "Supertext translates your translation jobs: by AI, or by AI with an expert review, where a Supertext expert checks and corrects the translation. Add a provider with the plugin <em>Supertext</em> under <a href=\":providers\">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review."
+msgstr "Supertext übersetzt Ihre Übersetzungsaufträge: per KI oder per KI mit Expertenprüfung, bei der eine Supertext-Linguistin oder ein Supertext-Linguist die Übersetzung prüft und korrigiert. Fügen Sie unter <a href=\":providers\">Anbieter</a> einen Anbieter mit dem Plugin <em>Supertext</em> hinzu, geben Sie Ihren API-Schlüssel ein und ordnen Sie Ihre Sprachen zu. Supertext ruft diese Website auf, sobald eine Übersetzung fertig ist, und sie erscheint im Auftrag zur Prüfung."
 
-msgid "Ordered Optimisation from Supertext. The translation arrives by itself when the linguist has finished."
-msgstr "Optimisation bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
+msgid "Ordered an expert review with briefing from Supertext. The translation arrives by itself when the expert has finished."
+msgstr "Expertenprüfung mit Briefing bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
 
-msgid "Order Verification and Optimisation from Supertext"
-msgstr "Verification und Optimisation bei Supertext bestellen"
+msgid "Order expert reviews from Supertext"
+msgstr "Expertenprüfungen bei Supertext bestellen"
 
-msgid "Choose Verification or Optimisation by a Supertext linguist when submitting a job to a Supertext provider. These orders are paid from the Supertext workspace; without this permission only AI translation is offered."
-msgstr "Beim Absenden eines Auftrags an einen Supertext-Anbieter Verification oder Optimisation durch eine Supertext-Linguistin oder einen Supertext-Linguisten wählen. Diese Bestellungen werden über den Supertext-Workspace bezahlt; ohne diese Berechtigung wird nur KI-Übersetzung angeboten."
+msgid "Choose an expert review (a Supertext expert checks and corrects the translation) when submitting a job to a Supertext provider. These orders are paid from the Supertext workspace; without this permission only AI translation is offered."
+msgstr "Beim Absenden eines Auftrags an einen Supertext-Anbieter eine Expertenprüfung wählen (eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert die Übersetzung). Diese Bestellungen werden aus dem Supertext-Workspace bezahlt; ohne diese Berechtigung wird nur die KI-Übersetzung angeboten."
 
 msgid "Callbacks and Supertext Plugin Health of the Supertext provider."
 msgstr "Callbacks und Supertext Plugin Health des Supertext-Anbieters."
@@ -334,8 +334,8 @@ msgstr "Callbacks und Supertext Plugin Health des Supertext-Anbieters."
 msgid "Supertext (TMGMT, API v2)"
 msgstr "Supertext (TMGMT, API v2)"
 
-msgid "Supertext translation provider for the Translation Management Tool: AI translation, Verification and Optimisation by Supertext linguists, results delivered by callback."
-msgstr "Supertext-Übersetzungsanbieter für das Translation Management Tool: KI-Übersetzung, Verification und Optimisation durch Supertext-Linguistinnen und -Linguisten, Ergebnisse per Callback."
+msgid "Supertext translation provider for the Translation Management Tool: AI translation and expert review by Supertext experts, results delivered by callback."
+msgstr "Supertext-Übersetzungsanbieter für das Translation Management Tool: KI-Übersetzung und Expertenprüfung durch Supertext-Linguistinnen und -Linguisten, Ergebnisse per Callback geliefert."
 
 msgid "1 word"
 msgid_plural "@count words"
