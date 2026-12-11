@@ -43,8 +43,8 @@ msgstr "KI-Übersetzung"
 msgid "Expert review"
 msgstr "Expertenprüfung"
 
-msgid "Expert review with briefing"
-msgstr "Expertenprüfung mit Briefing"
+msgid "Optimise your review"
+msgstr "Prüfung optimieren"
 
 msgid "Supertext service"
 msgstr "Supertext-Dienst"
@@ -52,17 +52,17 @@ msgstr "Supertext-Dienst"
 msgid "Supertext’s AI translates the texts. Ready in a few minutes."
 msgstr "Die KI von Supertext übersetzt die Texte. In wenigen Minuten fertig."
 
-msgid "A Supertext expert checks and corrects your translation (Verification)."
-msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert Ihre Übersetzung (Verification)."
+msgid "A Supertext expert checks and corrects your translation."
+msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert Ihre Übersetzung."
 
-msgid "A Supertext expert checks and corrects your translation and improves it following your briefing: tone, audience, terms (Optimisation)."
-msgstr "Eine Supertext-Linguistin oder ein Supertext-Linguist prüft und korrigiert Ihre Übersetzung und verbessert sie nach Ihrem Briefing: Tonalität, Zielgruppe, Begriffe (Optimisation)."
+msgid "A more detailed review with stylistic fixes."
+msgstr "Eine gründlichere Prüfung mit stilistischen Korrekturen."
 
-msgid "Briefing for the expert"
-msgstr "Briefing für die Linguistin oder den Linguisten"
+msgid "Briefing"
+msgstr "Briefing"
 
-msgid "What should the expert pay attention to? For example the audience, the tone, terms to use or avoid."
-msgstr "Worauf soll geachtet werden? Zum Beispiel Zielgruppe, Tonalität, Begriffe, die verwendet oder vermieden werden sollen."
+msgid "Brief your reviewer on your tone, audience or brand voice"
+msgstr "Informieren Sie die prüfende Person über Tonalität, Zielgruppe oder Markensprache"
 
 msgid "Form of address"
 msgstr "Anrede"
@@ -205,8 +205,8 @@ msgstr "Nichts zu übersetzen."
 msgid "Supertext can’t call this site back at @url (it must be a public https address). Use “Fetch translation” on this job when Supertext has finished."
 msgstr "Supertext kann diese Website unter @url nicht aufrufen (es muss eine öffentliche https-Adresse sein). Verwenden Sie „Übersetzung abrufen“ bei diesem Auftrag, wenn Supertext fertig ist."
 
-msgid "Expert review with briefing needs a briefing for the expert."
-msgstr "Die Expertenprüfung mit Briefing braucht ein Briefing für die Linguistin oder den Linguisten."
+msgid "An optimised review needs a briefing for your reviewer."
+msgstr "Eine optimierte Prüfung braucht ein Briefing für die prüfende Person."
 
 msgid "Supertext: @error"
 msgstr "Supertext: @error"
@@ -319,8 +319,8 @@ msgstr "Die Konfiguration konnte nicht an Supertext gesendet werden. Bitte versu
 msgid "Supertext translates your translation jobs: by AI, or by AI with an expert review, where a Supertext expert checks and corrects the translation. Add a provider with the plugin <em>Supertext</em> under <a href=\":providers\">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review."
 msgstr "Supertext übersetzt Ihre Übersetzungsaufträge: per KI oder per KI mit Expertenprüfung, bei der eine Supertext-Linguistin oder ein Supertext-Linguist die Übersetzung prüft und korrigiert. Fügen Sie unter <a href=\":providers\">Anbieter</a> einen Anbieter mit dem Plugin <em>Supertext</em> hinzu, geben Sie Ihren API-Schlüssel ein und ordnen Sie Ihre Sprachen zu. Supertext ruft diese Website auf, sobald eine Übersetzung fertig ist, und sie erscheint im Auftrag zur Prüfung."
 
-msgid "Ordered an expert review with briefing from Supertext. The translation arrives by itself when the expert has finished."
-msgstr "Expertenprüfung mit Briefing bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
+msgid "Ordered an optimised expert review from Supertext. The translation arrives by itself when the expert has finished."
+msgstr "Optimierte Expertenprüfung bei Supertext bestellt. Die Übersetzung trifft von selbst ein, sobald die Linguistin oder der Linguist fertig ist."
 
 msgid "Order expert reviews from Supertext"
 msgstr "Expertenprüfungen bei Supertext bestellen"
@@ -341,3 +341,6 @@ msgid "1 word"
 msgid_plural "@count words"
 msgstr[0] "1 Wort"
 msgstr[1] "@count Wörter"
+
+msgid "Expert review, optimised"
+msgstr "Expertenprüfung, optimiert"

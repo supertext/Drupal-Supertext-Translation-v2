@@ -8,7 +8,7 @@ For editors: how to translate content with Supertext in Drupal's Translation Man
 | --- | --- | --- | --- |
 | **AI translation** | Supertext's AI translates the texts. | In a few minutes. | Billed per use from your Supertext workspace. |
 | **Expert review** (Verification) | A Supertext expert checks and corrects your translation. | As shown at checkout (usually within a day). | Shown at checkout before you order. |
-| **Expert review with briefing** (Optimisation) | A Supertext expert also improves the translation following your **briefing**: tone, audience, terms to use or avoid. | As shown at checkout. | Shown at checkout before you order. |
+| **Expert review** with **Optimise your review** ticked (Optimisation) | A more detailed review with stylistic fixes, following your **briefing**: tone, audience or brand voice. | As shown at checkout. | Shown at checkout before you order. |
 
 You only see the expert reviews if you have the permission *Order expert reviews from Supertext*.
 
@@ -20,9 +20,9 @@ You only see the expert reviews if you have the permission *Order expert reviews
    ![Checkout settings with AI translation selected](images/05-checkout-ai.png)
 
    - **Form of address**: formal or informal, where Supertext offers it for the target language (German, French, Italian and others). *Default* lets Supertext decide.
-3. For **Expert review** or **Expert review with briefing**: write the briefing (with briefing only), click **Get price**, check the price, the number of words and the expected delivery, and tick **I order this from Supertext**:
+3. For **Expert review**: tick **Optimise your review** if you want it (then write the briefing in the box *Brief your reviewer on your tone, audience or brand voice*), click **Get price**, check the price, the number of words and the expected delivery, and tick **I order this from Supertext**:
 
-   ![Checkout settings with Expert review with briefing, a briefing and the price](images/06-checkout-optimisation.png)
+   ![Checkout settings with Expert review, Optimise your review, a briefing and the price](images/06-checkout-optimisation.png)
 
    If you submit several jobs at once (*Submit all … translation jobs with the same settings*), each job is a separate order with its own price.
 4. Click **Submit to provider**.
@@ -63,11 +63,11 @@ Not translated: images and files themselves, URL aliases (Drupal or Pathauto cre
 
 | Message | What it means |
 | --- | --- |
-| *Sent to Supertext for AI translation* / *Ordered an expert review* / *Ordered an expert review with briefing from Supertext* | The job is at Supertext; the translation arrives by itself. |
+| *Sent to Supertext for AI translation* / *Ordered an expert review* / *Ordered an optimised expert review from Supertext* | The job is at Supertext; the translation arrives by itself. |
 | *Supertext can't call this site back …* | Use **Fetch translation** when Supertext has finished. |
 | *The translation was received from Supertext* | Ready for review. |
 | *… texts were left out* | Some texts came back incomplete or with changed formatting; they stay untranslated. Translate them in the review. |
-| *Expert review with briefing needs a briefing for the expert* | Write a briefing before you get the price or submit. |
+| *An optimised review needs a briefing for your reviewer* | Write a briefing before you get the price or submit. |
 | *Please confirm the order* | Tick *I order this from Supertext* to order an expert review. |
 | *The language … has no Supertext language yet* | Ask your administrator to map the language in the Supertext provider. |
 | *Supertext rejected the API key* / *Your Supertext credit is used up* | Ask your administrator. |

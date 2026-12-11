@@ -43,8 +43,8 @@ msgstr "Traduzione IA"
 msgid "Expert review"
 msgstr "Revisione esperta"
 
-msgid "Expert review with briefing"
-msgstr "Revisione esperta con briefing"
+msgid "Optimise your review"
+msgstr "Ottimizzare la revisione"
 
 msgid "Supertext service"
 msgstr "Servizio Supertext"
@@ -52,17 +52,17 @@ msgstr "Servizio Supertext"
 msgid "Supertext’s AI translates the texts. Ready in a few minutes."
 msgstr "L’IA di Supertext traduce i testi. Pronta in pochi minuti."
 
-msgid "A Supertext expert checks and corrects your translation (Verification)."
-msgstr "Un linguista Supertext controlla e corregge la Sua traduzione (Verification)."
+msgid "A Supertext expert checks and corrects your translation."
+msgstr "Un linguista Supertext controlla e corregge la Sua traduzione."
 
-msgid "A Supertext expert checks and corrects your translation and improves it following your briefing: tone, audience, terms (Optimisation)."
-msgstr "Un linguista Supertext controlla e corregge la Sua traduzione e la migliora secondo il Suo briefing: tono, pubblico, terminologia (Optimisation)."
+msgid "A more detailed review with stylistic fixes."
+msgstr "Una revisione più approfondita con correzioni stilistiche."
 
-msgid "Briefing for the expert"
-msgstr "Briefing per il linguista"
+msgid "Briefing"
+msgstr "Briefing"
 
-msgid "What should the expert pay attention to? For example the audience, the tone, terms to use or avoid."
-msgstr "A cosa deve prestare attenzione il linguista? Per esempio il pubblico, il tono, i termini da usare o da evitare."
+msgid "Brief your reviewer on your tone, audience or brand voice"
+msgstr "Indichi al revisore il tono, il pubblico o la voce del Suo marchio"
 
 msgid "Form of address"
 msgstr "Forma di cortesia"
@@ -205,8 +205,8 @@ msgstr "Niente da tradurre."
 msgid "Supertext can’t call this site back at @url (it must be a public https address). Use “Fetch translation” on this job when Supertext has finished."
 msgstr "Supertext non può richiamare questo sito all’indirizzo @url (serve un indirizzo https pubblico). Usi «Recupera traduzione» su questo lavoro quando Supertext ha finito."
 
-msgid "Expert review with briefing needs a briefing for the expert."
-msgstr "La revisione esperta con briefing richiede un briefing per il linguista."
+msgid "An optimised review needs a briefing for your reviewer."
+msgstr "Una revisione ottimizzata richiede un briefing per il revisore."
 
 msgid "Supertext: @error"
 msgstr "Supertext: @error"
@@ -319,8 +319,8 @@ msgstr "Non è stato possibile inviare la configurazione a Supertext. Riprovi pi
 msgid "Supertext translates your translation jobs: by AI, or by AI with an expert review, where a Supertext expert checks and corrects the translation. Add a provider with the plugin <em>Supertext</em> under <a href=\":providers\">Providers</a>, enter your API key and map your languages. Supertext calls this site when a translation is finished, and it appears in the job for review."
 msgstr "Supertext traduce i Suoi lavori di traduzione: con l’IA, o con l’IA e una revisione esperta, in cui un linguista Supertext controlla e corregge la traduzione. Aggiunga un fornitore con il plugin <em>Supertext</em> in <a href=\":providers\">Fornitori</a>, inserisca la Sua chiave API e associ le Sue lingue. Supertext richiama questo sito quando una traduzione è pronta, e questa appare nel lavoro per la revisione."
 
-msgid "Ordered an expert review with briefing from Supertext. The translation arrives by itself when the expert has finished."
-msgstr "Revisione esperta con briefing ordinata a Supertext. La traduzione arriva da sola appena il linguista ha finito."
+msgid "Ordered an optimised expert review from Supertext. The translation arrives by itself when the expert has finished."
+msgstr "Revisione esperta ottimizzata ordinata a Supertext. La traduzione arriva da sola appena il linguista ha finito."
 
 msgid "Order expert reviews from Supertext"
 msgstr "Ordinare revisioni esperte a Supertext"
@@ -341,3 +341,6 @@ msgid "1 word"
 msgid_plural "@count words"
 msgstr[0] "1 parola"
 msgstr[1] "@count parole"
+
+msgid "Expert review, optimised"
+msgstr "Revisione esperta, ottimizzata"

@@ -124,41 +124,57 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     // The user's input: the price button submits no values (#limit_validation_errors).
     $input = $form_state->getUserInput()['settings'] ?? NULL;
     $settings = is_array($input) ? $input : (array) $form_state->getValue('settings', []);
-    $service = (string) ($settings['service'] ?? ($job->getSetting('service') ?: 'ai'));
-    $mayOrder = $account->hasPermission(Jobs::PERMISSION_REVIEW) && !$job->isContinuous();
-    if (!$mayOrder || !in_array($service, Jobs::SERVICES, TRUE)) {
-      $service = 'ai';
+    $choice = (string) ($settings['service'] ?? ($job->getSetting('service') ?: 'ai'));
+    // Unticked checkboxes are missing from the input, so once there is input it decides.
+    $optimise = is_array($input) ? !empty($input['optimise']) : ($choice === 'optimisation' || (bool) $job->getSetting('optimise'));
+    if ($choice === 'optimisation') {
+      $choice = 'verification';
     }
+    $mayOrder = $account->hasPermission(Jobs::PERMISSION_REVIEW) && !$job->isContinuous();
+    if (!$mayOrder || !in_array($choice, ['ai', 'verification'], TRUE)) {
+      $choice = 'ai';
+    }
+    $service = Jobs::effectiveService($choice, $optimise);
 
     $options = ['ai' => t('AI translation')];
     if ($mayOrder) {
       $options['verification'] = t('Expert review');
-      $options['optimisation'] = t('Expert review with briefing');
     }
+    $ajax = [
+      'callback' => [self::class, 'ajaxSettings'],
+      'wrapper' => 'tmgmt-ui-translator-settings',
+    ];
     $form['service'] = [
       '#type' => 'radios',
       '#title' => t('Supertext service'),
       '#options' => $options,
-      '#default_value' => $service,
-      '#ajax' => [
-        'callback' => [self::class, 'ajaxSettings'],
-        'wrapper' => 'tmgmt-ui-translator-settings',
-      ],
+      '#default_value' => $choice,
+      '#ajax' => $ajax,
     ];
     $form['service']['ai']['#description'] = t('Supertext’s AI translates the texts. Ready in a few minutes.');
     if ($mayOrder) {
-      $form['service']['verification']['#description'] = t('A Supertext expert checks and corrects your translation (Verification).');
-      $form['service']['optimisation']['#description'] = t('A Supertext expert checks and corrects your translation and improves it following your briefing: tone, audience, terms (Optimisation).');
+      $form['service']['verification']['#description'] = t('A Supertext expert checks and corrects your translation.');
+    }
+    if ($choice === 'verification') {
+      // Supertext's Optimisation, presented like on Supertext's platform: an additional service.
+      $form['optimise'] = [
+        '#type' => 'checkbox',
+        '#title' => t('Optimise your review'),
+        '#description' => t('A more detailed review with stylistic fixes.'),
+        '#default_value' => $optimise,
+        '#ajax' => $ajax,
+      ];
     }
     if ($service === 'optimisation') {
       $form['briefing'] = [
         '#type' => 'textarea',
-        '#title' => t('Briefing for the expert'),
+        '#title' => t('Briefing'),
+        '#title_display' => 'invisible',
+        '#placeholder' => t('Brief your reviewer on your tone, audience or brand voice'),
         '#default_value' => (string) ($settings['briefing'] ?? $job->getSetting('briefing')),
         '#rows' => 4,
         '#maxlength' => 5000,
         '#required' => TRUE,
-        '#description' => t('What should the expert pay attention to? For example the audience, the tone, terms to use or avoid.'),
       ];
     }
 
@@ -183,7 +199,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
         '#attributes' => ['class' => ['tmgmt-supertext-price']],
       ];
       $trigger = $form_state->getTriggeringElement();
-      if (($trigger['#name'] ?? '') === 'supertext_get_price' || ($trigger['#name'] ?? '') === 'settings[service]') {
+      if (in_array($trigger['#name'] ?? '', ['supertext_get_price', 'settings[service]', 'settings[optimise]'], TRUE)) {
         $form['price']['result'] = self::priceMarkup($job, $service, (string) ($settings['briefing'] ?? ''), (string) ($settings['politeness'] ?? Politeness::DEFAULT));
       }
       $form['price']['get'] = [
@@ -214,7 +230,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
 
   public static function validateConfirm(array $element, FormStateInterface $form_state): void {
     $trigger = $form_state->getTriggeringElement();
-    if (in_array($trigger['#name'] ?? '', ['supertext_get_price', 'settings[service]'], TRUE)) {
+    if (in_array($trigger['#name'] ?? '', ['supertext_get_price', 'settings[service]', 'settings[optimise]'], TRUE)) {
       return;
     }
     if (in_array($form_state->getValue(['settings', 'service']), ['verification', 'optimisation'], TRUE) && !$element['#value'] && ($trigger['#button_type'] ?? '') === 'primary') {
@@ -249,7 +265,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     $form = [];
     $formatter = \Drupal::service('date.formatter');
     $rows = [];
-    $services = ['ai' => t('AI translation'), 'verification' => t('Expert review'), 'optimisation' => t('Expert review with briefing')];
+    $services = ['ai' => t('AI translation'), 'verification' => t('Expert review'), 'optimisation' => t('Expert review, optimised')];
     $open = FALSE;
     foreach ($job->getRemoteMappings() as $mapping) {
       $service = (string) $mapping->getRemoteIdentifier2();

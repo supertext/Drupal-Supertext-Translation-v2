@@ -71,12 +71,15 @@ await shot('05-checkout-ai.png', 'details[data-drupal-selector="edit-translator-
 await page.getByRole('button', { name: 'Submit to provider' }).click();
 await page.waitForLoadState('networkidle');
 
-// Optimisation with briefing and price.
+// Expert review, optimised (Supertext's Optimisation): briefing and price.
 await newJob('fr');
-await page.getByLabel('Expert review with briefing').check();
+await page.getByLabel('Expert review', { exact: true }).check();
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(500);
-await page.getByLabel('Briefing for the expert').fill('Warm, friendly tone for families. Keep product names in English.');
+await page.getByLabel('Optimise your review').check();
+await page.waitForLoadState('networkidle');
+await page.waitForTimeout(500);
+await page.getByPlaceholder('Brief your reviewer on your tone, audience or brand voice').fill('Warm, friendly tone for families. Keep product names in English.');
 await page.getByRole('button', { name: 'Get price' }).click();
 // Wait for the quote itself: before the click the price area already holds "Enter the briefing to get the price.",
 // so waiting for any paragraph there took the screenshot while the request was still running.

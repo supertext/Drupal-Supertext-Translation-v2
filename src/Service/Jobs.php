@@ -55,10 +55,19 @@ final class Jobs {
     private readonly LoggerInterface $logger,
   ) {}
 
-  /** The job's service: its checkout setting; continuous jobs always use AI translation. */
+  /** The job's service: its checkout settings; continuous jobs always use AI translation. */
   public static function service(JobInterface $job): string {
-    $service = ((string) $job->getSetting('service') ?: 'ai');
+    $service = self::effectiveService((string) $job->getSetting('service'), (bool) $job->getSetting('optimise'));
     return !$job->isContinuous() && in_array($service, self::SERVICES, TRUE) ? $service : 'ai';
+  }
+
+  /**
+   * The service from the checkout's choices: *Expert review* (`verification`) with *Optimise your
+   * review* ticked is `optimisation`. Jobs saved before the checkbox keep `optimisation` as it is.
+   */
+  public static function effectiveService(string $service, bool $optimise): string {
+    $service = $service !== '' ? $service : 'ai';
+    return $service === 'verification' && $optimise ? 'optimisation' : $service;
   }
 
   /** Sends a whole job (TMGMT's requestTranslation()). */
@@ -130,7 +139,7 @@ final class Jobs {
       else {
         $briefing = $service === 'optimisation' ? trim((string) $job->getSetting('briefing')) : '';
         if ($service === 'optimisation' && $briefing === '') {
-          $job->rejected('Expert review with briefing needs a briefing for the expert.');
+          $job->rejected('An optimised review needs a briefing for your reviewer.');
           return NULL;
         }
         // The quote records the price and the expected delivery with the order.
@@ -148,7 +157,7 @@ final class Jobs {
         ];
         $message = $service === 'verification'
           ? 'Ordered an expert review from Supertext. The translation arrives by itself when the expert has finished.'
-          : 'Ordered an expert review with briefing from Supertext. The translation arrives by itself when the expert has finished.';
+          : 'Ordered an optimised expert review from Supertext. The translation arrives by itself when the expert has finished.';
       }
       $mapping['remote_data']['uid'] = (int) $this->currentUser->id();
       $mappingItem->addRemoteMapping(NULL, $id, $mapping);
