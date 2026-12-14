@@ -89,8 +89,8 @@ await page.getByLabel('Optimise your review').check();
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(500);
 await page.getByPlaceholder('Brief your reviewer on your tone, audience or brand voice').fill('Warm, friendly tone for families. Keep product names in English.');
-// Leaving the briefing fetches the price (no button). Wait for the quote itself: before that the price
-// area holds "Enter the briefing to get the price.", so waiting for any paragraph there would be too early.
+// Leaving the briefing fetches the price again (no button). Wait for the quote itself, not the
+// AJAX request alone.
 await page.getByPlaceholder('Brief your reviewer on your tone, audience or brand voice').press('Tab');
 await page.evaluate(() => document.activeElement?.blur());
 await page.waitForFunction(

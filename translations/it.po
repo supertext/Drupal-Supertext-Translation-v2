@@ -79,9 +79,6 @@ msgstr "Informale"
 msgid "The price is for this job; every job you submit with the same settings is a separate order."
 msgstr "Il prezzo vale per questo lavoro; ogni lavoro che invia con le stesse impostazioni è un ordine separato."
 
-msgid "Enter the briefing to get the price."
-msgstr "Inserisca il briefing per vedere il prezzo."
-
 msgid "Price: @price"
 msgstr "Prezzo: @price"
 

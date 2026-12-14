@@ -79,9 +79,6 @@ msgstr "Informelle"
 msgid "The price is for this job; every job you submit with the same settings is a separate order."
 msgstr "Le prix vaut pour cette tâche ; chaque tâche que vous soumettez avec les mêmes paramètres est une commande distincte."
 
-msgid "Enter the briefing to get the price."
-msgstr "Saisissez le briefing pour voir le prix."
-
 msgid "Price: @price"
 msgstr "Prix : @price"
 

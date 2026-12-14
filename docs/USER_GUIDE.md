@@ -28,7 +28,7 @@ You only see the expert reviews if you have the permission *Order expert reviews
    ![Checkout settings with AI translation selected](images/05-checkout-ai.png)
 
    - **Form of address**: formal or informal, where Supertext offers it for the target language (German, French, Italian and others). *Default* lets Supertext decide.
-3. For **Expert review**: the price, the number of words and the expected delivery appear by themselves and follow your choices. Tick **Optimise your review** if you want it, then write the briefing in the box *Brief your reviewer on your tone, audience or brand voice*; the price is updated when you leave the box. Expert reviews are paid from your Supertext workspace as soon as you submit:
+3. For **Expert review**: the price, the number of words and the expected delivery appear by themselves and follow your choices. Tick **Optimise your review** if you want it: its price shows right away. Then write the briefing in the box *Brief your reviewer on your tone, audience or brand voice*; you need it to submit. Expert reviews are paid from your Supertext workspace as soon as you submit:
 
    ![Checkout settings with Expert review, Optimise your review, a briefing and the price](images/06-checkout-optimisation.png)
 

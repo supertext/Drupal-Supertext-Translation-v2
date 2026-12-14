@@ -119,6 +119,9 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     return $object->getEntity();
   }
 
+  /** Briefing used to quote Optimisation before the real briefing is written. */
+  private const QUOTE_BRIEFING = 'Optimisation';
+
   /** Form elements whose change fetches a new price. */
   private const PRICE_TRIGGERS = ['settings[service]', 'settings[optimise]', 'settings[briefing]', 'target_language', 'translator'];
 
@@ -199,7 +202,8 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
 
     if ($service !== 'ai') {
       // The price follows the choices: it is fetched when the form opens and again
-      // whenever the service, the optimisation or the briefing changes (no button).
+      // whenever the service, the optimisation or the briefing changes (no button). With
+      // *Optimise your review* ticked it shows at once, before the briefing is written.
       $form['price'] = [
         '#type' => 'container',
         '#attributes' => ['class' => ['tmgmt-supertext-price']],
@@ -222,7 +226,9 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
   /** The price of the job for the checkout form. */
   private static function priceMarkup(JobInterface $job, string $service, string $briefing, string $politeness): array {
     if ($service === 'optimisation' && trim($briefing) === '') {
-      return ['#markup' => '<p>' . t('Enter the briefing to get the price.') . '</p>'];
+      // Supertext quotes Optimisation only with a briefing. Until the reviewer's briefing is
+      // written, a stand-in shows the price right away; the briefing is still required to submit.
+      $briefing = self::QUOTE_BRIEFING;
     }
     try {
       $quote = \Drupal::service('tmgmt_supertext_v2.jobs')->quote($job, $service, $briefing, $politeness);
