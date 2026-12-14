@@ -16,7 +16,7 @@ Whole rich-text fields are sent in one piece, so sentences keep their bold words
 
 ![The checkout of a TMGMT job with Supertext: Expert review with Optimise your review, the briefing and the price](docs/images/06-checkout-optimisation.png)
 
-Requires Drupal 10.3 or 11, PHP 8.2+, and TMGMT 1.20+. You need a Supertext account and an API key: No Supertext account yet? Create one at [supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
+Requires Drupal 10.3 or 11, PHP 8.2+, and TMGMT 1.20+. You need a Supertext account and an API key: No Supertext account yet? Create one at [platform.supertext.com](https://platform.supertext.com/en/signup). Generate your API key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations).
 
 ## Demo
 

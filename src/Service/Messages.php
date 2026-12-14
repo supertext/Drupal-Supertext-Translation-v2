@@ -34,8 +34,8 @@ final class Messages {
     }
     $links = $this->links();
     return (string) match ($e->errorCode) {
-      SupertextException::MISSING_API_KEY => $this->t('No Supertext API key is set. No Supertext account yet? Create one at @signup. Generate your API key at @apikey (supertext.com → Integrations → API, requires the Admin role).', $links),
-      SupertextException::AUTHENTICATION_FAILURE => $this->t('Supertext rejected the API key. Check it in the settings of the Supertext provider. No Supertext account yet? Create one at @signup. Generate your API key at @apikey (supertext.com → Integrations → API, requires the Admin role).', $links),
+      SupertextException::MISSING_API_KEY => $this->t('No Supertext API key is set. No Supertext account yet? Create one at @signup. Generate your API key at @apikey (platform.supertext.com → Settings → Integrations → API keys).', $links),
+      SupertextException::AUTHENTICATION_FAILURE => $this->t('Supertext rejected the API key. Check it in the settings of the Supertext provider. No Supertext account yet? Create one at @signup. Generate your API key at @apikey (platform.supertext.com → Settings → Integrations → API keys).', $links),
       SupertextException::INSUFFICIENT_CREDIT => $this->t('Your Supertext credit is used up. Please top up your Supertext workspace.'),
       SupertextException::INVALID_REQUEST => $this->t('Supertext refused the request. Check the Supertext language and the form of address in the remote languages mappings of the Supertext provider. (@detail)', ['@detail' => $e->detail ?? $e->apiErrorCode ?? '']),
       SupertextException::UNSUPPORTED_LANGUAGE => $this->t('The language @language has no Supertext language yet. Map it in the remote languages mappings of the Supertext provider.', ['@language' => $e->detail ?? '?']),
@@ -61,8 +61,8 @@ final class Messages {
     ];
     return match ($check->status) {
       KeyCheck::OK => $this->t('API key checked: the connection to Supertext works.'),
-      KeyCheck::INVALID => $this->t('Supertext rejected the API key. Check that you copied the whole key, or generate a new one at <a href=":apikey" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role). No Supertext account yet? Create one at <a href=":signup" target="_blank" rel="noopener">supertext.com</a>.', $links),
-      KeyCheck::MISSING => $this->t('No API key is set yet. No Supertext account yet? Create one at <a href=":signup" target="_blank" rel="noopener">supertext.com</a>. Generate your API key at <a href=":apikey" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role).', $links),
+      KeyCheck::INVALID => $this->t('Supertext rejected the API key. Check that you copied the whole key, or generate a new one at <a href=":apikey" target="_blank" rel="noopener">platform.supertext.com → Settings → Integrations → API keys</a>. No Supertext account yet? Create one at <a href=":signup" target="_blank" rel="noopener">platform.supertext.com</a>.', $links),
+      KeyCheck::MISSING => $this->t('No API key is set yet. No Supertext account yet? Create one at <a href=":signup" target="_blank" rel="noopener">platform.supertext.com</a>. Generate your API key at <a href=":apikey" target="_blank" rel="noopener">platform.supertext.com → Settings → Integrations → API keys</a>.', $links),
       KeyCheck::UNREACHABLE => $this->t('The API key couldn’t be checked because Supertext can’t be reached. The settings are saved; check again later.'),
       default => $this->t('The API key couldn’t be checked: Supertext answered with an error (@status). The settings are saved; check again later.', ['@status' => (string) ($check->httpStatus ?? '?')]),
     };

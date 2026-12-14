@@ -36,7 +36,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     $form['api_key'] = [
       '#type' => 'password',
       '#title' => t('API key'),
-      '#description' => t('The key of your Supertext workspace (it starts with <code>st_live_</code>). No Supertext account yet? <a href=":signup" target="_blank" rel="noopener">Create one at supertext.com</a>. Generate your API key at <a href=":apikey" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role).', $links)
+      '#description' => t('The key of your Supertext workspace (it starts with <code>st_live_</code>). No Supertext account yet? <a href=":signup" target="_blank" rel="noopener">Create one at platform.supertext.com</a>. Generate your API key at <a href=":apikey" target="_blank" rel="noopener">platform.supertext.com → Settings → Integrations → API keys</a>.', $links)
         . ($hasKey ? ' ' . t('A key is saved; leave the field empty to keep it.') : (Settings::keyFromEnvironment($translator) ? ' ' . t('The key is set on the server (@variable).', ['@variable' => Settings::environmentKey(Settings::environment($translator))[0]]) : '')),
       '#attributes' => ['autocomplete' => 'off'],
     ];

@@ -22,8 +22,8 @@ final class Settings {
   /** The plugin id of the TMGMT provider. */
   public const PLUGIN = 'supertext_v2';
 
-  public const SIGNUP_URL = 'https://www.supertext.com/person/en/account/signin';
-  public const API_KEY_URL = 'https://www.supertext.com/en/integrations/api';
+  public const SIGNUP_URL = 'https://platform.supertext.com/en/signup';
+  public const API_KEY_URL = 'https://platform.supertext.com/en/settings/integrations';
   public const REPOSITORY_URL = 'https://github.com/supertext/Drupal-Supertext-Translation-v2';
 
   /** Base URLs of the Supertext API v2 by the provider's `environment` setting. */

@@ -7,7 +7,7 @@ For site administrators: requirements, installation, the API key, the language m
 - Drupal 10.3 or 11, PHP 8.2 or newer with the `sodium` extension (standard in PHP).
 - The [Translation Management Tool (TMGMT)](https://www.drupal.org/project/tmgmt) 1.20 or newer, with *Content Entity Source* (`tmgmt_content`) or the other sources you want to translate.
 - Drupal's *Language* and *Content translation* modules, at least two languages, and translation enabled for the content types you want to translate.
-- A Supertext account and an API key (a workspace key starting with `st_live_`). No Supertext account yet? Create one at [supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
+- A Supertext account and an API key (a workspace key starting with `st_live_`). No Supertext account yet? Create one at [platform.supertext.com](https://platform.supertext.com/en/signup). Generate your API key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations).
 - For finished translations to arrive by themselves: the site must be reachable by Supertext at a public **https** address (see [Callbacks](#callbacks)). Outgoing connections to `api-platform.supertext.com` and, with version reports on, `pluginhealth.supertext.com` must be allowed.
 
 ## Install
@@ -114,7 +114,7 @@ Variables must be visible to the web server's PHP (the callback runs there), not
 
 | What you see | What to do |
 | --- | --- |
-| *Supertext rejected the API key* when saving the provider | Copy the whole key again from supertext.com → Integrations → API (it starts with `st_live_`), or generate a new one. |
+| *Supertext rejected the API key* when saving the provider | Copy the whole key again from platform.supertext.com → Settings → Integrations → API keys (it starts with `st_live_`), or generate a new one. |
 | *Supertext has no Supertext API key yet* at checkout | Enter the key in the provider's settings, or set `SUPERTEXT_API_KEY_V2` on the server (`SUPERTEXT_API_KEY_V2_STAGING` for a provider on the staging API). |
 | *The language … has no Supertext language yet* | Choose a Supertext language for it under the provider's *Remote languages mappings*. |
 | *Supertext refused the request* | Usually the form of address: not every language has a formal and informal form. Choose *Default* at checkout. |
