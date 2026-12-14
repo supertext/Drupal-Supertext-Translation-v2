@@ -20,12 +20,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Like TMGMT's own Sources page: one job per source and target language with
  * all selected items, so Supertext gets one file and one order per language.
  */
-class RequestTranslationForm extends FormBase {
+final class RequestTranslationForm extends FormBase {
 
   public function __construct(protected PrivateTempStoreFactory $tempStoreFactory, protected EntityTypeManagerInterface $entityTypeManager, protected JobCheckoutManager $checkout) {}
 
-  public static function create(ContainerInterface $container): static {
-    return new static($container->get('tempstore.private'), $container->get('entity_type.manager'), $container->get('tmgmt.job_checkout_manager'));
+  public static function create(ContainerInterface $container): self {
+    return new self($container->get('tempstore.private'), $container->get('entity_type.manager'), $container->get('tmgmt.job_checkout_manager'));
   }
 
   public function getFormId(): string {
@@ -36,7 +36,7 @@ class RequestTranslationForm extends FormBase {
   protected function selected(): array {
     $ids = (array) $this->tempStoreFactory->get(RequestTranslation::TEMPSTORE)->get((string) $this->currentUser()->id());
     $nodes = $ids ? $this->entityTypeManager->getStorage('node')->loadMultiple($ids) : [];
-    return array_filter($nodes, fn($node) => $node instanceof ContentEntityInterface && $node->access('view'));
+    return array_filter($nodes, fn(ContentEntityInterface $node) => $node->access('view'));
   }
 
   public function buildForm(array $form, FormStateInterface $form_state): array {
