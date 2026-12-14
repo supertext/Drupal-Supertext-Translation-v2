@@ -8,7 +8,7 @@ A Drupal module (`tmgmt_supertext_v2`, Composer package `supertext/tmgmt_superte
 
 ```
 TMGMT checkout (JobForm) ── SupertextTranslatorUi::checkoutSettingsForm(): service, briefing, form of address,
-   │                         "Get price" (Jobs::quote() → POST translate/fused/file/quote), order confirmation
+   │                         price shown by itself (Jobs::quote() → POST translate/fused/file/quote)
    │ Submit to provider
    ▼
 SupertextTranslator::requestTranslation() → Service\Jobs::submitJob()
@@ -32,7 +32,8 @@ Jobs::check(id): remote mapping → status → download → TranslationDocument:
 | Path | Responsibility |
 | --- | --- |
 | `src/Plugin/tmgmt/Translator/SupertextTranslator.php` | The provider plugin (attribute `TranslatorPlugin`): availability (an API key), remote languages (Supertext's targets), default mappings, supported targets per source, `requestTranslation()`, `requestJobItemsTranslation()` (continuous jobs, AI only), `abortTranslation()` |
-| `src/SupertextTranslatorUi.php` | Provider settings (API key, Supertext API; key check on save, then report and webhook registration on shutdown), checkout settings with price (AJAX), the job page's Supertext table and *Fetch translation* |
+| `src/SupertextTranslatorUi.php` | Provider settings (API key, Supertext API; key check on save, then report and webhook registration on shutdown), checkout settings with the price (fetched by itself, AJAX), the job page's Supertext table and *Fetch translation* |
+| `src/Plugin/Action/RequestTranslation.php`, `src/Form/RequestTranslationForm.php` | Bulk action *Request translation* on the Content list and its target-language form, which creates the TMGMT jobs |
 | `src/Service/Jobs.php` | Submit, quote, `check()` (status, download, import), `fetch()`, `abort()` |
 | `src/Service/WebhookManager.php`, `src/Controller/WebhookController.php`, `src/Service/DeferredChecks.php` | Callback registration (State `tmgmt_supertext_v2.webhooks`, per key tag), verification, checks after the response |
 | `src/Service/Settings.php`, `src/Service/ClientFactory.php` | Per-provider key and API address (without a saved key: `SUPERTEXT_API_KEY_V2`, else `SUPERTEXT_API_KEY`, on the live API; `SUPERTEXT_API_KEY_V2_STAGING` / `_TESTING` on staging / testing; `KEY_VARIABLES`), module config (`tmgmt_supertext_v2.settings`: `callback_url`, `version_reports`), the SDK client over Drupal's HTTP client |
@@ -49,7 +50,8 @@ Jobs::check(id): remote mapping → status → download → TranslationDocument:
 - **Callbacks for all services** (Remy, December 2026), no polling: Supertext calls `/tmgmt-supertext/webhook` for `translation.ai_file.completed`/`.failed` and `translation.fused_file.completed`/`.failed`. Nothing from the call is trusted except the signature: the status and the file are fetched from Supertext, as *Fetch translation* does. The work runs after the response (Supertext gets its 200 at once). A lock per Supertext id and `remote_data.written` make double calls harmless.
 - **Only public https callbacks** (`WebhookSecret::isPublicUrl()`); otherwise the job says so and *Fetch translation* is the way. `SUPERTEXT_ALLOW_PRIVATE_CALLBACK=1` lifts this for tests.
 - **Webhook per key and address**: State keyed by an HMAC tag of the key (never the key); a new address replaces the key's old webhook; an earlier registration of the same address (secret lost) is deleted first. Secrets are encrypted with sodium secretbox, key derived from the hash salt. Verification tries every stored secret (several providers, several keys).
-- **Price before ordering:** *Get price* calls the free quote endpoint; the order checkbox is required for Verification/Optimisation (`validateConfirm()`). `submit()` quotes again when ordering to record price, words and the due date in the remote mapping.
+- **Price before ordering:** for Verification/Optimisation the checkout calls the free quote endpoint when it opens and again on every AJAX change of the service, *Optimise your review*, the briefing (on leaving the box), the target language or the provider (`PRICE_TRIGGERS`); not when the job is submitted. There is no confirmation checkbox: who may order is decided by the permission *Order expert reviews from Supertext*. `submit()` quotes again when ordering to record price, words and the due date in the remote mapping.
+- **Bulk action on the Content list:** `Plugin/Action/RequestTranslation` (*Request translation*, type `node`, config `config/optional/system.action.tmgmt_supertext_v2_request_translation.yml`, installed when `node` and `tmgmt_content` are there; existing sites get it from `tmgmt_supertext_v2_update_10001()`) keeps the selected node IDs in the private tempstore and opens `Form/RequestTranslationForm` (`/admin/content/request-translation`, permission *create translation jobs*). That form asks for the target languages and, like TMGMT's Sources page, creates one job per source and target language with all the items, then hands them to TMGMT's `checkoutAndRedirect()` (the checkout pages, back to the Content list at the end). TMGMT itself adds no action there.
 - **Continuous jobs** always use AI translation (they run on cron, nobody confirms a price).
 - **Abort:** AI files are deleted at Supertext and the job aborted; orders can't be cancelled through the API.
 
@@ -152,7 +154,7 @@ The stand-in (`tests/stand-in/stand-in.mjs`, Node 22, no dependencies) answers `
 
 ## Docs screenshots
 
-`tests/docs/screenshots.mjs` (Playwright) takes `docs/images/*.png` from a site made by `scripts/ci-site.sh`: provider settings, language mapping, the Supertext page, Drupal's languages, the checkout with AI and with Optimisation and its price (only quoted, never ordered: with a real key that would be paid), the jobs list, the AI job in progress and delivered (waiting up to 300 s, clicking *Fetch translation* where no callback can arrive), the review and the translated page. The callback address is shown as `https://www.example.com/…`. In CI it runs with the secret `SUPERTEXT_API_KEY_V2` (real translations); without it against the stand-in.
+`tests/docs/screenshots.mjs` (Playwright) takes `docs/images/*.png` from a site made by `scripts/ci-site.sh`: provider settings, language mapping, the Supertext page, Drupal's languages, the Content list's bulk action and its target-language form, the checkout with AI and with Optimisation and its price (only quoted, never ordered: with a real key that would be paid), the jobs list, the AI job in progress and delivered (waiting up to 300 s, clicking *Fetch translation* where no callback can arrive), the review and the translated page. The callback address is shown as `https://www.example.com/…`. In CI it runs with the secret `SUPERTEXT_API_KEY_V2` (real translations); without it against the stand-in.
 
 ```bash
 cd tests/docs && npm ci && npx playwright install chromium

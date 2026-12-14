@@ -14,3 +14,22 @@ function tmgmt_supertext_v2_uninstall(): void {
   // The callback registrations (with their encrypted secrets) and the reporter's state.
   \Drupal::state()->deleteMultiple(['tmgmt_supertext_v2.webhooks', 'tmgmt_supertext_v2.reporter']);
 }
+
+/**
+ * Adds the bulk action "Request translation" to the Content list.
+ */
+function tmgmt_supertext_v2_update_10001(): string {
+  $moduleHandler = \Drupal::moduleHandler();
+  $storage = \Drupal::entityTypeManager()->getStorage('action');
+  if (!$moduleHandler->moduleExists('node') || !$moduleHandler->moduleExists('tmgmt_content') || $storage->load('tmgmt_supertext_v2_request_translation')) {
+    return 'Nothing to add.';
+  }
+  $storage->create([
+    'id' => 'tmgmt_supertext_v2_request_translation',
+    'label' => 'Request translation',
+    'type' => 'node',
+    'plugin' => 'tmgmt_supertext_v2_request_translation',
+    'configuration' => [],
+  ])->save();
+  return 'Added the bulk action "Request translation" to the Content list.';
+}

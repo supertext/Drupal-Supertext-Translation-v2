@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - tmgmt_content
+    - tmgmt_supertext_v2
+id: tmgmt_supertext_v2_request_translation
+label: 'Request translation'
+type: node
+plugin: tmgmt_supertext_v2_request_translation
+configuration: {  }

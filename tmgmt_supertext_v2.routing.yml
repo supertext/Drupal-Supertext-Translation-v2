@@ -25,3 +25,11 @@ tmgmt_supertext_v2.ping:
     _access: 'TRUE'
   options:
     no_cache: TRUE
+
+tmgmt_supertext_v2.request_translation:
+  path: '/admin/content/request-translation'
+  defaults:
+    _form: '\Drupal\tmgmt_supertext_v2\Form\RequestTranslationForm'
+    _title: 'Request translation'
+  requirements:
+    _permission: 'create translation jobs'

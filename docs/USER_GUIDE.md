@@ -14,13 +14,21 @@ You only see the expert reviews if you have the permission *Order expert reviews
 
 ## Translate content
 
-1. Go to **Translation → Sources**, tick the content you want to translate and click **Request translation** (or add it to the **Cart** and request several languages at once). You can also start from a page's **Translate** tab.
+1. Pick the content, in one of these ways:
+   - **Content** (the usual content list): tick the pages and articles, choose the action **Request translation** and click **Apply to selected items**. Then tick the languages to translate into and click **Request translation**. One job is made per language, with all the selected content in it.
+
+     ![The Content list with a page ticked and the action Request translation](images/12-content-bulk-action.png)
+
+     ![The target languages for the selected content](images/13-request-translation.png)
+
+   - **Translation → Sources**: tick the content and click **Request translation** (or add it to the **Cart** and request several languages at once).
+   - A page's **Translate** tab.
 2. On the job page, choose the target language and the provider **Supertext**. Under **Checkout settings** choose the service:
 
    ![Checkout settings with AI translation selected](images/05-checkout-ai.png)
 
    - **Form of address**: formal or informal, where Supertext offers it for the target language (German, French, Italian and others). *Default* lets Supertext decide.
-3. For **Expert review**: tick **Optimise your review** if you want it (then write the briefing in the box *Brief your reviewer on your tone, audience or brand voice*), click **Get price**, check the price, the number of words and the expected delivery, and tick **I order this from Supertext**:
+3. For **Expert review**: the price, the number of words and the expected delivery appear by themselves and follow your choices. Tick **Optimise your review** if you want it, then write the briefing in the box *Brief your reviewer on your tone, audience or brand voice*; the price is updated when you leave the box. Expert reviews are paid from your Supertext workspace as soon as you submit:
 
    ![Checkout settings with Expert review, Optimise your review, a briefing and the price](images/06-checkout-optimisation.png)
 
@@ -67,8 +75,7 @@ Not translated: images and files themselves, URL aliases (Drupal or Pathauto cre
 | *Supertext can't call this site back …* | Use **Fetch translation** when Supertext has finished. |
 | *The translation was received from Supertext* | Ready for review. |
 | *… texts were left out* | Some texts came back incomplete or with changed formatting; they stay untranslated. Translate them in the review. |
-| *An optimised review needs a briefing for your reviewer* | Write a briefing before you get the price or submit. |
-| *Please confirm the order* | Tick *I order this from Supertext* to order an expert review. |
+| *An optimised review needs a briefing for your reviewer* | Write a briefing; the price and the order need it. |
 | *The language … has no Supertext language yet* | Ask your administrator to map the language in the Supertext provider. |
 | *Supertext rejected the API key* / *Your Supertext credit is used up* | Ask your administrator. |
 | *Supertext could not complete the translation* | Supertext couldn't translate this job; the job is rejected. Resubmit it or contact Supertext. |

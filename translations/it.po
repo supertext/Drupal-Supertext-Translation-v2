@@ -76,17 +76,8 @@ msgstr "Formale"
 msgid "Informal"
 msgstr "Informale"
 
-msgid "Get price"
-msgstr "Mostra prezzo"
-
-msgid "I order this from Supertext. It is paid from our Supertext workspace."
-msgstr "Ordino questo a Supertext. Viene pagato dal nostro workspace Supertext."
-
 msgid "The price is for this job; every job you submit with the same settings is a separate order."
 msgstr "Il prezzo vale per questo lavoro; ogni lavoro che invia con le stesse impostazioni è un ordine separato."
-
-msgid "Please confirm the order."
-msgstr "Confermi l’ordine."
 
 msgid "Enter the briefing to get the price."
 msgstr "Inserisca il briefing per vedere il prezzo."
@@ -344,3 +335,32 @@ msgstr[1] "@count parole"
 
 msgid "Expert review, optimised"
 msgstr "Revisione esperta, ottimizzata"
+
+msgid "Request translation"
+msgstr "Richiedi traduzione"
+
+msgid "Select the content to translate on the Content page first."
+msgstr "Selezioni prima i contenuti da tradurre nella pagina Contenuto."
+
+msgid "Back to the content"
+msgstr "Torna ai contenuti"
+
+msgid "Content to translate"
+msgstr "Contenuti da tradurre"
+
+msgid "Translate into"
+msgstr "Tradurre in"
+
+msgid "One translation job is created per language, with all the content above. You choose the provider and its settings on the next page."
+msgstr "Viene creato un lavoro di traduzione per lingua, con tutti i contenuti sopra elencati. Il fornitore e le sue impostazioni si scelgono nella pagina successiva."
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "No translation job was created: the content is already in the chosen languages."
+msgstr "Non è stato creato alcun lavoro di traduzione: i contenuti sono già nelle lingue scelte."
+
+msgid "One item could not be added to a job."
+msgid_plural "@count items could not be added to a job."
+msgstr[0] "Non è stato possibile aggiungere un elemento a un lavoro."
+msgstr[1] "Non è stato possibile aggiungere @count elementi a un lavoro."

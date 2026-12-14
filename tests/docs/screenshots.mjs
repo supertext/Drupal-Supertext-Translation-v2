@@ -57,6 +57,15 @@ await shot('03-supertext-settings.png', 'page');
 await go('/admin/config/regional/language');
 await shot('04-languages.png', 'page');
 
+// The bulk action on the Content list and its form (target languages); left without submitting.
+await go('/admin/content');
+await page.locator('tr:has(td:text-is("English")) input[name^="node_bulk_form"]').first().check();
+await page.locator('select[name="action"]').selectOption('tmgmt_supertext_v2_request_translation');
+await shot('12-content-bulk-action.png', 'form[id^="views-form-content"]');
+await page.getByRole('button', { name: 'Apply to selected items' }).click();
+await page.waitForLoadState('networkidle');
+await shot('13-request-translation.png', 'form#tmgmt-supertext-v2-request-translation, form[data-drupal-selector="tmgmt-supertext-v2-request-translation"]');
+
 // Request a translation: the Sources page, then the checkout.
 async function newJob(target) {
   await go('/admin/tmgmt/sources');
@@ -80,9 +89,10 @@ await page.getByLabel('Optimise your review').check();
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(500);
 await page.getByPlaceholder('Brief your reviewer on your tone, audience or brand voice').fill('Warm, friendly tone for families. Keep product names in English.');
-await page.getByRole('button', { name: 'Get price' }).click();
-// Wait for the quote itself: before the click the price area already holds "Enter the briefing to get the price.",
-// so waiting for any paragraph there took the screenshot while the request was still running.
+// Leaving the briefing fetches the price (no button). Wait for the quote itself: before that the price
+// area holds "Enter the briefing to get the price.", so waiting for any paragraph there would be too early.
+await page.getByPlaceholder('Brief your reviewer on your tone, audience or brand voice').press('Tab');
+await page.evaluate(() => document.activeElement?.blur());
 await page.waitForFunction(
   () => !document.querySelector('.ajax-progress') && document.querySelector('.tmgmt-supertext-price strong, .tmgmt-supertext-price .messages--error'),
   null,

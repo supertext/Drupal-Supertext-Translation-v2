@@ -4,10 +4,13 @@ All notable changes to this module. Versions follow [Semantic Versioning](https:
 
 ## Unreleased
 
+- New: bulk action **Request translation** on the Content list. Tick pages and articles, pick the target languages, and the jobs (one per language, with all the selected content) go to TMGMT's checkout. Existing sites get the action with `drush updatedb`.
+- Changed: the price of an expert review appears by itself and follows the choices (service, *Optimise your review*, the briefing); the *Get price* button is gone.
+- Changed: no more confirmation checkbox *I order this from Supertext* before ordering an expert review; the permission *Order expert reviews from Supertext* decides who may order.
 - Fixed: with a public address set (`SUPERTEXT_CALLBACK_URL`, as in the Railway demo), the version report gave Supertext Plugin Health the wrong ping address (`/supertext-translation/ping` instead of `/tmgmt-supertext/ping`), so the Commando Center's ping got a 404.
 - The key on the server is read from `SUPERTEXT_API_KEY_V2` (the older `SUPERTEXT_API_KEY` still works), and from `SUPERTEXT_API_KEY_V2_STAGING` / `SUPERTEXT_API_KEY_V2_TESTING` for a provider on the staging or testing API, so the variable names say which key it is. The demo uses them too.
 - First version: Supertext as a provider for Drupal's Translation Management Tool (TMGMT), on the Supertext API v2 only.
-- Three services at checkout: AI translation, *Expert review* (Verification: a Supertext expert checks and corrects the translation) and, as on Supertext's platform, the additional service *Optimise your review* (Optimisation: a more detailed review with stylistic fixes, with a briefing); price, words and expected delivery shown before ordering, with a required order confirmation. Form of address per job.
+- Three services at checkout: AI translation, *Expert review* (Verification: a Supertext expert checks and corrects the translation) and, as on Supertext's platform, the additional service *Optimise your review* (Optimisation: a more detailed review with stylistic fixes, with a briefing); price, words and expected delivery shown before ordering. Form of address per job.
 - Finished translations arrive by callback for every service (signed Supertext webhooks, registered automatically per API key and site address); *Fetch translation* on the job for sites Supertext can't reach.
 - Whole rich-text fields are translated in context; only the source's markup is accepted back.
 - Language mapping through TMGMT's remote languages mappings, with Supertext's codes suggested.

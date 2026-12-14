@@ -119,9 +119,12 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     return $object->getEntity();
   }
 
+  /** Form elements whose change fetches a new price. */
+  private const PRICE_TRIGGERS = ['settings[service]', 'settings[optimise]', 'settings[briefing]', 'target_language', 'translator'];
+
   public function checkoutSettingsForm(array $form, FormStateInterface $form_state, JobInterface $job) {
     $account = \Drupal::currentUser();
-    // The user's input: the price button submits no values (#limit_validation_errors).
+    // The user's input: AJAX rebuilds read it before validation.
     $input = $form_state->getUserInput()['settings'] ?? NULL;
     $settings = is_array($input) ? $input : (array) $form_state->getValue('settings', []);
     $choice = (string) ($settings['service'] ?? ($job->getSetting('service') ?: 'ai'));
@@ -175,6 +178,7 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
         '#rows' => 4,
         '#maxlength' => 5000,
         '#required' => TRUE,
+        '#ajax' => $ajax + ['event' => 'change', 'disable-refocus' => TRUE],
       ];
     }
 
@@ -194,29 +198,16 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
     }
 
     if ($service !== 'ai') {
+      // The price follows the choices: it is fetched when the form opens and again
+      // whenever the service, the optimisation or the briefing changes (no button).
       $form['price'] = [
         '#type' => 'container',
         '#attributes' => ['class' => ['tmgmt-supertext-price']],
       ];
       $trigger = $form_state->getTriggeringElement();
-      if (in_array($trigger['#name'] ?? '', ['supertext_get_price', 'settings[service]', 'settings[optimise]'], TRUE)) {
-        $form['price']['result'] = self::priceMarkup($job, $service, (string) ($settings['briefing'] ?? ''), (string) ($settings['politeness'] ?? Politeness::DEFAULT));
+      if (!$trigger || in_array($trigger['#name'] ?? '', self::PRICE_TRIGGERS, TRUE)) {
+        $form['price']['result'] = self::priceMarkup($job, $service, (string) ($settings['briefing'] ?? $job->getSetting('briefing')), (string) ($settings['politeness'] ?? Politeness::DEFAULT));
       }
-      $form['price']['get'] = [
-        '#type' => 'button',
-        '#value' => t('Get price'),
-        '#name' => 'supertext_get_price',
-        '#limit_validation_errors' => [],
-        '#ajax' => [
-          'callback' => [self::class, 'ajaxSettings'],
-          'wrapper' => 'tmgmt-ui-translator-settings',
-        ],
-      ];
-      $form['confirm'] = [
-        '#type' => 'checkbox',
-        '#title' => t('I order this from Supertext. It is paid from our Supertext workspace.'),
-        '#element_validate' => [[self::class, 'validateConfirm']],
-      ];
       if (\Drupal::service('tmgmt.queue')->count() > 1) {
         $form['price']['note'] = ['#markup' => '<p>' . t('The price is for this job; every job you submit with the same settings is a separate order.') . '</p>'];
       }
@@ -226,16 +217,6 @@ final class SupertextTranslatorUi extends TranslatorPluginUiBase {
 
   public static function ajaxSettings(array $form, FormStateInterface $form_state): array {
     return $form['translator_wrapper']['settings'];
-  }
-
-  public static function validateConfirm(array $element, FormStateInterface $form_state): void {
-    $trigger = $form_state->getTriggeringElement();
-    if (in_array($trigger['#name'] ?? '', ['supertext_get_price', 'settings[service]', 'settings[optimise]'], TRUE)) {
-      return;
-    }
-    if (in_array($form_state->getValue(['settings', 'service']), ['verification', 'optimisation'], TRUE) && !$element['#value'] && ($trigger['#button_type'] ?? '') === 'primary') {
-      $form_state->setError($element, t('Please confirm the order.'));
-    }
   }
 
   /** The price of the job for the checkout form. */
