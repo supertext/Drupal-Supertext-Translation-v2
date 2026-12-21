@@ -129,7 +129,7 @@ They live under `src/` (not `lib/` as in the other Supertext plugins) because Dr
 
 `Api\Reporting` (no Drupal classes) runs Plugin Health's `InstallationReporter` with the SDK's v2 key check; `Service\ReportingService` gives it Drupal's values and keeps the state in State (`tmgmt_supertext_v2.reporter`).
 
-- Plugin `Drupal-Supertext-Translation-v2`, system `Drupal` with `\Drupal::VERSION`, the module version from the info file, `sdk_version`, site URL = the public address or the front page's absolute URL, callback = `/tmgmt-supertext/ping`.
+- Plugin `drupal-supertext-translation-v2`, system `Drupal` with `\Drupal::VERSION`, the module version from the info file, `sdk_version`, site URL = the public address or the front page's absolute URL, callback = `/tmgmt-supertext/ping`.
 - When: `afterSettingsSaved` (provider saved, settings page saved), `onRequest` once per request after the response (after submitting a job), `authenticationFailed` (401/403 from Supertext), `testConnection` (*Test connection*), `sendExtensions` (*Send configuration to Supertext*: enabled and disabled contributed modules, without core and this module, plus each language with its Supertext code). All keys of all Supertext providers are checked.
 - Setting `version_reports` (on by default); `SUPERTEXT_VERSION_REPORTS` wins; `SUPERTEXT_REPORT_URL` sends reports elsewhere (tests: the stand-in's `POST /report`). Nothing here ever throws.
 

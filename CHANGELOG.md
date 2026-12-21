@@ -4,6 +4,7 @@ All notable changes to this module. Versions follow [Semantic Versioning](https:
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `drupal-supertext-translation-v2`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Drupal-Supertext-Translation-v2` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Fixed: the API key help, the key check and the "no API key" / "key rejected" messages linked to the classic supertext.com pages. They now point to the platform API: create an account at https://platform.supertext.com/en/signup and generate the workspace key at https://platform.supertext.com/en/settings/integrations (platform.supertext.com → Settings → Integrations → API keys).
 - New: bulk action **Request translation** on the Content list. Tick pages and articles, pick the target languages, and the jobs (one per language, with all the selected content) go to TMGMT's checkout. Existing sites get the action with `drush updatedb`.
 - Changed: the price of an expert review appears by itself and follows the choices (service, *Optimise your review*, the briefing); the *Get price* button is gone. With *Optimise your review* ticked the price shows at once, before the briefing is written.

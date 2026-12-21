@@ -52,7 +52,7 @@ final class ReportingTest extends TestCase {
     $this->assertCount(1, $reports);
     $report = json_decode((string) $reports[0]['body'], TRUE);
     $this->assertSame('extensions', $report['event']);
-    $this->assertSame('Drupal-Supertext-Translation-v2', $report['plugin']['name']);
+    $this->assertSame('drupal-supertext-translation-v2', $report['plugin']['name']);
     $this->assertSame('paragraphs', $report['extensions'][0]['name']);
     $this->assertSame('de-CH', $report['languages'][0]['supertext']);
     $this->assertStringNotContainsString('st_live_secret', (string) $reports[0]['body']);

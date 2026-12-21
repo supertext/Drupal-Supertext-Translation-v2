@@ -26,6 +26,8 @@ use Drupal\tmgmt_supertext_v2\Sdk\V2\Protocol;
 final class Reporting {
 
   public const PLUGIN_NAME = TranslationDocument::PLUGIN;
+  /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+  public const PLUGIN_SLUG = 'drupal-supertext-translation-v2';
 
   public const SYSTEM_NAME = 'Drupal';
 
@@ -79,7 +81,7 @@ final class Reporting {
   }
 
   public static function ping(?string $challenge, bool $enabled): PingResponse {
-    return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $enabled);
+    return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $enabled);
   }
 
   public function afterSettingsSaved(#[\SensitiveParameter] string|array $apiKeys): ?ReporterResult {
@@ -135,7 +137,7 @@ final class Reporting {
     return new InstallationReporter(
       enabled: $this->enabled && $this->siteUrl !== NULL,
       siteUrl: $this->siteUrl ?? '',
-      pluginName: self::PLUGIN_NAME,
+      pluginName: self::PLUGIN_SLUG,
       pluginVersion: $this->pluginVersion,
       systemName: self::SYSTEM_NAME,
       keyChecker: new CallableKeyChecker(
